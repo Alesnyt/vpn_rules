@@ -91,6 +91,8 @@ class GeneratorTests(unittest.TestCase):
             "amp-api.music.apple.com": "PROXY", "music.apple.com": "PROXY",
             "aod-ssl.itunes.apple.com": "PROXY", "audio-ssl.itunes.apple.com": "PROXY",
             "play.itunes.apple.com": "PROXY", "applemusic.com": "PROXY",
+            "music-assets.cdn-apple.com": "PROXY", "radio-services.itunes.apple.com": "PROXY",
+            "updates.cdn-apple.com": "DIRECT",
             "is1-ssl.mzstatic.com": "PROXY", "apps.apple.com": "DIRECT",
             "iosapps.itunes.apple.com": "DIRECT", "apps.mzstatic.com": "DIRECT",
             "swcdn.apple.com": "DIRECT", "mask.icloud.com": "DIRECT",
