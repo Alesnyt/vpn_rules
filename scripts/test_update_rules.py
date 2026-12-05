@@ -88,7 +88,10 @@ class GeneratorTests(unittest.TestCase):
             "telegram.org": "PROXY", "chess.com": "PROXY",
             "strava.com": "PROXY", "gopro.com": "PROXY",
             "openrouter.ai": "PROXY", "github.com": "PROXY",
-            "music.apple.com": "PROXY", "google.ru": "PROXY",
+            "amp-api.music.apple.com": "DIRECT", "music.apple.com": "DIRECT",
+            "audio-ssl.itunes.apple.com": "DIRECT", "applemusic.com": "DIRECT",
+            "is1-ssl.mzstatic.com": "DIRECT", "mask.icloud.com": "DIRECT",
+            "apple-relay.cloudflare.com": "DIRECT", "google.ru": "PROXY",
             "meduza.io": "PROXY", "agentrouter.org": "PROXY",
             "ru.alexclubs.com": "PROXY",
         }
