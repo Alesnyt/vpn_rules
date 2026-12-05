@@ -212,6 +212,8 @@ class RemoteTests(unittest.TestCase):
         verify_bundle(bundle)
         flat = json.loads(bundle["rules.json"])
         self.assertIn("domain:meduza.io", flat["ProxySites"])
+        self.assertIn("full:ru.alexclubs.com", flat["DirectSites"])
+        self.assertFalse(any(domain_match(p, "ru.alexclubs.com") for p in flat["ProxySites"]))
         for host in ("vk.com", "ozon.kz", "yandex.com", "cdn.wildberries.by", "example.org",
                      'notagentrouter.org',
                      'agentrouter.org.unrelated.test',

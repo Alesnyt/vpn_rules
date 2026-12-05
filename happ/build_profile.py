@@ -20,6 +20,7 @@ NAME = "AlexClubs Selective v1"
 DOMAIN_TYPES = {"DOMAIN": "full:", "DOMAIN-SUFFIX": "domain:", "DOMAIN-KEYWORD": "keyword:"}
 # Existing Happ resolver endpoints must remain reachable outside the VPN.
 DNS_BOOTSTRAP = {"dns.google": "8.8.8.8", "dns10.quad9.net": "9.9.9.10"}
+LIVESYNC_HOST = "ru.alexclubs.com"
 
 
 def get(url):
@@ -119,8 +120,17 @@ def fetch_inputs():
     return source, asn_data, metadata
 
 
+def parse_for_happ(source):
+    # Shadowrocket needs a proxy exception for LiveSync. Happ keeps direct access
+    # to the RU endpoint in its client profile.
+    return [
+        rule for rule in parse(source)
+        if (rule["kind"], rule["value"], rule["action"]) != ("DOMAIN", LIVESYNC_HOST, "PROXY")
+    ]
+
+
 def build(source, asn_data, metadata):
-    rules = parse(source)
+    rules = parse_for_happ(source)
     last_proxy = max(i for i, r in enumerate(rules) if r["action"] == "PROXY")
     profile = {
         "Name": NAME, "GlobalProxy": "false",
@@ -155,7 +165,7 @@ def build(source, asn_data, metadata):
     # These are operational exceptions, not additional destinations sent via
     # the VPN. Runtime precedence against Happ's own DNS rules needs a device test.
     profile["DirectSites"].extend("full:" + host for host in DNS_BOOTSTRAP)
-    profile["DirectSites"].append("full:ru.alexclubs.com")
+    profile["DirectSites"].append("full:" + LIVESYNC_HOST)
     profile["DirectIp"].extend(address + "/32" for address in DNS_BOOTSTRAP.values())
     for key in ("DirectSites", "ProxySites"):
         profile[key] = list(dict.fromkeys(profile[key]))

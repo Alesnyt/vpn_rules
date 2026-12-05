@@ -90,6 +90,7 @@ class GeneratorTests(unittest.TestCase):
             "openrouter.ai": "PROXY", "github.com": "PROXY",
             "music.apple.com": "PROXY", "google.ru": "PROXY",
             "meduza.io": "PROXY", "agentrouter.org": "PROXY",
+            "ru.alexclubs.com": "PROXY",
         }
         for host, policy in expected.items():
             with self.subTest(host=host):

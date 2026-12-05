@@ -14,7 +14,7 @@ import json
 from pathlib import Path
 import subprocess
 
-from build_profile import build, parse, fetch_asn, DOMAIN_TYPES, DNS_BOOTSTRAP
+from build_profile import build, parse, parse_for_happ, fetch_asn, DOMAIN_TYPES, DNS_BOOTSTRAP
 
 ROOT = Path(__file__).resolve().parent.parent
 BASE = "https://raw.githubusercontent.com/Alesnyt/vpn_rules/happ-data"
@@ -83,7 +83,7 @@ def ip_match(address, prefixes):
 
 def validate_mapping(source, asns, flat):
     """Refuse unsupported policy reordering instead of silently changing routing."""
-    rules = parse(source)
+    rules = parse_for_happ(source)
     last_proxy = max(i for i, rule in enumerate(rules) if rule["action"] == "PROXY")
     # Happ's default Direct-before-Proxy group order must preserve first-match.
     # Reject an overlapping PROXY that originally precedes its DIRECT exception.
