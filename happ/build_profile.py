@@ -13,7 +13,9 @@ import hashlib
 import ipaddress
 import json
 from pathlib import Path
+import re
 import subprocess
+import time
 
 REPO = "Alesnyt/vpn_rules"
 NAME = "AlexClubs Selective v1"
@@ -21,12 +23,32 @@ DOMAIN_TYPES = {"DOMAIN": "full:", "DOMAIN-SUFFIX": "domain:", "DOMAIN-KEYWORD":
 # Existing Happ resolver endpoints must remain reachable outside the VPN.
 DNS_BOOTSTRAP = {"dns.google": "8.8.8.8", "dns10.quad9.net": "9.9.9.10"}
 LIVESYNC_HOST = "ru.alexclubs.com"
+RIPESTAT_RETRY_DELAYS = (0, 1, 2)
 
 
 def get(url):
     return subprocess.run(["curl", "--fail", "--silent", "--show-error", "--location",
                            "--connect-timeout", "8", "--max-time", "35", url],
                           check=True, capture_output=True, text=True).stdout
+
+
+def retryable_asn_error(error):
+    if error.returncode in (5, 6, 7, 18, 28, 52, 55, 56, 92):
+        return True
+    return error.returncode == 22 and bool(re.search(
+        r"returned error:\s*(408|429|500|502|503|504)\b", error.stderr or ""
+    ))
+
+
+def get_ripestat(url):
+    for attempt, delay in enumerate(RIPESTAT_RETRY_DELAYS, start=1):
+        if delay:
+            time.sleep(delay)
+        try:
+            return get(url)
+        except subprocess.CalledProcessError as error:
+            if attempt == len(RIPESTAT_RETRY_DELAYS) or not retryable_asn_error(error):
+                raise
 
 
 def parse(text):
@@ -89,7 +111,7 @@ def exclude_dns_bootstrap(prefixes):
 
 def fetch_asn(asn):
     url = f"https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS{asn}"
-    response = json.loads(get(url))
+    response = json.loads(get_ripestat(url))
     if response.get("status") != "ok":
         raise ValueError(f"RIPEstat failed for AS{asn}")
     data = response["data"]

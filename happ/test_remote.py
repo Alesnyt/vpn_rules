@@ -4,15 +4,93 @@ import hashlib
 import ipaddress
 import json
 from pathlib import Path
+import subprocess
 import sys
 import unittest
+from unittest.mock import patch
 
-from remote import make_bundle, ARTIFACTS, BASE, domain_match, ip_match, validate_mapping
+from build_profile import fetch_asn
+from remote import (
+    make_bundle, ARTIFACTS, BASE, domain_match, ip_match, validate_mapping,
+    published_asn_snapshot, refresh_asn_prefixes,
+)
 
 ROOT = Path(__file__).resolve().parent
 SOURCE = (ROOT / "reference-shadowrocket.conf").read_text()
 ASNS = json.loads((ROOT / "asn-prefixes.json").read_text())
 META = json.loads((ROOT / "reference-metadata.json").read_text())
+
+
+class AsnRefreshTests(unittest.TestCase):
+    def test_ripestat_retries_a_timeout_before_success(self):
+        response = json.dumps({
+            "status": "ok",
+            "data": {
+                "query_endtime": "2026-01-02T00:00:00",
+                "latest_time": "2026-01-02T00:00:00",
+                "prefixes": [{
+                    "prefix": "203.0.113.0/24",
+                    "timelines": [{
+                        "starttime": "2026-01-01T00:00:00",
+                        "endtime": "2026-01-02T00:00:00",
+                    }],
+                }],
+            },
+        })
+        timeout = subprocess.CalledProcessError(28, ["curl"], stderr="Operation timed out")
+        with patch("build_profile.get", side_effect=[timeout, timeout, response]) as get:
+            with patch("build_profile.time.sleep") as sleep:
+                asn, entry = fetch_asn("714")
+        self.assertEqual(asn, "714")
+        self.assertEqual(entry["prefixes"], ["203.0.113.0/24"])
+        self.assertEqual(get.call_count, 3)
+        self.assertEqual([call.args for call in sleep.call_args_list], [(1,), (2,)])
+
+    def test_refresh_uses_verified_snapshot_only_for_unavailable_asns(self):
+        fresh = {"prefixes": ["198.51.100.0/24"]}
+        previous = {"prefixes": ["203.0.113.0/24"]}
+        timeout = subprocess.CalledProcessError(28, ["curl"])
+
+        def fetch(asn):
+            if asn == "15169":
+                raise timeout
+            return asn, fresh
+
+        with patch("remote.fetch_asn", side_effect=fetch):
+            with patch("remote.published_asn_snapshot", return_value=("ab" * 20, {"15169": previous})) as cached:
+                result = refresh_asn_prefixes(["714", "15169"])
+        self.assertEqual(result, {"714": fresh, "15169": previous})
+        cached.assert_called_once_with(["15169"])
+
+    def test_an_http_not_found_does_not_retry_or_use_snapshot(self):
+        error = subprocess.CalledProcessError(22, ["curl"], stderr="The requested URL returned error: 404")
+        with patch("build_profile.get", side_effect=error) as get:
+            with patch("remote.published_asn_snapshot") as cached:
+                with self.assertRaises(subprocess.CalledProcessError):
+                    refresh_asn_prefixes(["714"])
+        get.assert_called_once()
+        cached.assert_not_called()
+
+    def test_published_snapshot_rejects_bad_hash_missing_asn_and_invalid_prefix(self):
+        revision = "ab" * 20
+        raw = b'{"714":{"prefixes":["203.0.113.0/24"]}}'
+
+        def manifest(content):
+            return json.dumps({
+                "files": {"asn-prefixes.json": {"sha256": hashlib.sha256(content).hexdigest()}},
+            }).encode()
+
+        invalid = b'{"714":{"prefixes":["203.0.113.1/24"]}}'
+        cases = (
+            (raw, manifest(raw + b"\n"), ["714"], "SHA-256"),
+            (raw, manifest(raw), ["15169"], "No verified prefixes"),
+            (invalid, manifest(invalid), ["714"], "has host bits set"),
+        )
+        for content, metadata, needed, error in cases:
+            with self.subTest(error=error):
+                with patch("remote.subprocess.check_output", side_effect=[revision, metadata, content]):
+                    with self.assertRaisesRegex(ValueError, error):
+                        published_asn_snapshot(needed)
 
 
 def fields(data):

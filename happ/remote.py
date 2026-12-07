@@ -13,8 +13,11 @@ import ipaddress
 import json
 from pathlib import Path
 import subprocess
+import sys
 
-from build_profile import build, parse, parse_for_happ, fetch_asn, DOMAIN_TYPES, DNS_BOOTSTRAP
+from build_profile import (
+    build, parse, parse_for_happ, fetch_asn, retryable_asn_error, DOMAIN_TYPES, DNS_BOOTSTRAP,
+)
 
 ROOT = Path(__file__).resolve().parent.parent
 BASE = "https://raw.githubusercontent.com/Alesnyt/vpn_rules/happ-data"
@@ -210,6 +213,60 @@ def make_bundle(source, asns, metadata):
     return bundle
 
 
+def published_asn_snapshot(needed):
+    # Pin the ref so both files come from the same validated publication.
+    try:
+        revision = subprocess.check_output(
+            ["git", "rev-parse", "--verify", "refs/remotes/origin/happ-data^{commit}"],
+            cwd=ROOT, text=True, stderr=subprocess.PIPE,
+        ).strip()
+        manifest = json.loads(subprocess.check_output(
+            ["git", "show", f"{revision}:manifest.json"], cwd=ROOT, stderr=subprocess.PIPE,
+        ))
+        raw = subprocess.check_output(
+            ["git", "show", f"{revision}:asn-prefixes.json"], cwd=ROOT, stderr=subprocess.PIPE,
+        )
+        expected = manifest["files"]["asn-prefixes.json"]["sha256"]
+    except (subprocess.CalledProcessError, KeyError, TypeError, ValueError) as error:
+        raise ValueError("Verified Happ ASN snapshot unavailable in origin/happ-data") from error
+    if hashlib.sha256(raw).hexdigest() != expected:
+        raise ValueError("Published Happ ASN snapshot does not match the manifest SHA-256")
+    snapshot = json.loads(raw)
+    if not isinstance(snapshot, dict):
+        raise ValueError("Published Happ ASN snapshot is not a mapping")
+    for asn in needed:
+        entry = snapshot.get(asn)
+        prefixes = entry.get("prefixes") if isinstance(entry, dict) else None
+        if not isinstance(prefixes, list) or not prefixes:
+            raise ValueError(f"No verified prefixes for AS{asn} in the published Happ snapshot")
+        for prefix in prefixes:
+            if not isinstance(prefix, str):
+                raise ValueError(f"Invalid verified prefix for AS{asn} in the published Happ snapshot")
+            ipaddress.ip_network(prefix, strict=True)
+    return revision, snapshot
+
+
+def refresh_asn_prefixes(needed):
+    current = {}
+    unavailable = []
+    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as executor:
+        futures = {asn: executor.submit(fetch_asn, asn) for asn in needed}
+        for asn, future in futures.items():
+            try:
+                _, current[asn] = future.result()
+            except subprocess.CalledProcessError as error:
+                if not retryable_asn_error(error):
+                    raise
+                unavailable.append(asn)
+    if unavailable:
+        revision, snapshot = published_asn_snapshot(unavailable)
+        for asn in unavailable:
+            current[asn] = snapshot[asn]
+            print(f"RIPEstat unavailable after retries for AS{asn}; using verified "
+                  f"origin/happ-data snapshot {revision[:12]}", file=sys.stderr)
+    return {asn: current[asn] for asn in needed}
+
+
 def read_inputs(refresh_asn=False, preview_uncommitted=False):
     source = (ROOT / "vpn_rules.conf").read_text().rstrip("\n") + "\n"
     revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
@@ -223,8 +280,7 @@ def read_inputs(refresh_asn=False, preview_uncommitted=False):
                 "source_sha256": hashlib.sha256(source.encode()).hexdigest()}
     needed = sorted({rule["value"] for rule in parse(source) if rule["kind"] == "IP-ASN"})
     if refresh_asn:
-        with concurrent.futures.ThreadPoolExecutor(max_workers=4) as executor:
-            asns = dict(executor.map(fetch_asn, needed))
+        asns = refresh_asn_prefixes(needed)
     else:
         cached = json.loads((ROOT / "happ/asn-prefixes.json").read_text())
         asns = {asn: cached[asn] for asn in needed}
