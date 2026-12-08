@@ -1,21 +1,21 @@
 {
-  "source_commit": "6656df6626db49cd9e0933cb8351b3c6dbe49a48",
-  "source_url": "https://raw.githubusercontent.com/Alesnyt/vpn_rules/6656df6626db49cd9e0933cb8351b3c6dbe49a48/vpn_rules.conf",
-  "source_commit_date": "2026-12-07T10:18:01+03:00",
-  "source_sha256": "1efb61e41064e528c8a9775b9654ebaef385d2b17c2d53274962412c57989846",
+  "source_commit": "2983c4081fb0fd7ce41c54c4a6ca42766080601a",
+  "source_url": "https://raw.githubusercontent.com/Alesnyt/vpn_rules/2983c4081fb0fd7ce41c54c4a6ca42766080601a/vpn_rules.conf",
+  "source_commit_date": "2026-12-08T16:18:00Z",
+  "source_sha256": "b6dc14c3f1f108456f85f939ad158a3800cdfdee096ec007661e34874e04dcf6",
   "profile_name": "AlexClubs Selective",
   "checks": {
-    "domain_probes": 6784,
+    "domain_probes": 6794,
     "ip_probes": 338
   },
   "counts": {
     "DirectSites": 27,
     "DirectIp": 21,
-    "ProxySites": 1206,
+    "ProxySites": 1208,
     "ProxyIp": 96
   },
   "delivery": "Manual stable shell or optional subscription routing/add header with LastUpdated release version",
-  "subscription_profile_version": "1796627881",
+  "subscription_profile_version": "1796746680",
   "asn_note": "RIPEstat observed BGP prefix snapshot; refreshed on build, not live ASN matching",
   "dns_bootstrap_direct": {
     "dns.google": "8.8.8.8",
@@ -23,8 +23,8 @@
   },
   "files": {
     "geosite.dat": {
-      "bytes": 25059,
-      "sha256": "71937cb07fe6792210f30767d50d44052b54d182d782a993012843b2e11acce0"
+      "bytes": 25094,
+      "sha256": "287a55d4b0cc2f5526fb040ecae05335d8ae03a9d12a4d588e222a212a5aba44"
     },
     "geoip.dat": {
       "bytes": 1500,
@@ -35,8 +35,8 @@
       "sha256": "bd48f1ce292bfa196b0845feadbb1cc25c9b26d4aa76de4cb21a82ecdb8924bb"
     },
     "rules.json": {
-      "bytes": 38550,
-      "sha256": "5df241b37ea8eddcb5a39b2b49ce123fccdb030e6945283526577ca1db098fe3"
+      "bytes": 38603,
+      "sha256": "3fe0a7259141e30fd74a2f4460137b3c64acea94695342bde57f51d72903ee53"
     },
     "asn-prefixes.json": {
       "bytes": 6120,
@@ -48,7 +48,7 @@
     },
     "SUBSCRIPTION-HAPP.txt": {
       "bytes": 1020,
-      "sha256": "e71f544b5ecd7e671dbd1aa43717953bffd2fd9b024da44c875b65b50a24af6f"
+      "sha256": "de43801f099a9df0199ebbcc4280af992e110ec0d5cd53d711cf37a6c7ee43c8"
     },
     "README.md": {
       "bytes": 1070,

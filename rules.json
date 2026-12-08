@@ -52,6 +52,8 @@
     "fe80::/10"
   ],
   "ProxySites": [
+    "domain:boyaos.com",
+    "domain:boyanotra.com",
     "domain:obsidian.md",
     "domain:github.com",
     "domain:githubusercontent.com",
