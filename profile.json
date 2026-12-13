@@ -23,10 +23,13 @@
   "ProxyIp": [
     "geoip:alexclubs-proxy"
   ],
-  "BlockSites": [],
+  "BlockSites": [
+    "geosite:alexclubs-block"
+  ],
   "BlockIp": [],
   "DomainStrategy": "AsIs",
   "FakeDNS": "false",
   "Geoipurl": "https://raw.githubusercontent.com/Alesnyt/vpn_rules/happ-data/geoip.dat",
-  "Geositeurl": "https://raw.githubusercontent.com/Alesnyt/vpn_rules/happ-data/geosite.dat"
+  "Geositeurl": "https://raw.githubusercontent.com/Alesnyt/vpn_rules/happ-data/geosite.dat",
+  "RouteOrder": "block-direct-proxy"
 }

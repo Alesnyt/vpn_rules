@@ -1,5 +1,7 @@
 # AlexClubs Selective — обновляемые списки Happ
 
+Фильтры рекламы AdGuard DNS и HaGeZi Light распространяются по GPL-3.0. [Источники и изменения](https://github.com/Alesnyt/vpn_rules/tree/test-ads/ads), [лицензия](https://github.com/Alesnyt/vpn_rules/blob/test-ads/ads/COPYING).
+
 Эта ветка содержит результаты автоматической сборки. Не редактировать вручную.
 
 Исходник: [vpn_rules.conf](https://github.com/Alesnyt/vpn_rules/blob/main/vpn_rules.conf).
