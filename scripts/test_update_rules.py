@@ -109,6 +109,23 @@ class GeneratorTests(unittest.TestCase):
         self.assertIn("[Host]\nlocalhost = 127.0.0.1", published)
         self.assertTrue(published.endswith("\n"))
 
+    def test_ad_child_does_not_remove_proxy_parent(self):
+        manual = MANUAL.replace("DOMAIN-SUFFIX,an.yandex.ru,REJECT",
+                                "DOMAIN-SUFFIX,ads.videos.example,REJECT\nDOMAIN-SUFFIX,an.yandex.ru,REJECT")
+        data = build(manual, fixture_feeds(["videos.example", "ads.videos.example"]))
+        self.assertEqual(decide(data, "videos.example"), "PROXY")
+        self.assertEqual(decide(data, "ads.videos.example"), "REJECT")
+        self.assertNotIn("DOMAIN-SUFFIX,ads.videos.example,PROXY", data)
+        self.assertEqual(decide(data, "ssp.hybrid.ai"), "REJECT")
+        self.assertEqual(decide(data, "other.hybrid.ai"), "PROXY")
+
+    def test_approved_domains_remain_below_ads(self):
+        addition = "# Owner approved TEST\nDOMAIN,unrelated.example,DIRECT"
+        manual = MANUAL.replace("[Rule]", "[Rule]\n" + addition)
+        data = build(manual, fixture_feeds())
+        self.assertLess(data.index("global.list,REJECT"), data.index(addition))
+        self.assertLess(data.index(addition), data.index("DOMAIN-SUFFIX,boyaos.com,PROXY"))
+
     def test_stable_across_source_order(self):
         first = fixture_feeds(["newblocked.example"])
         second = {key: "\n".join(reversed(value.splitlines()))

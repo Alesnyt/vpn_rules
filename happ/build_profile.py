@@ -10,6 +10,7 @@ import base64
 import concurrent.futures
 import datetime as dt
 import hashlib
+from functools import lru_cache
 import ipaddress
 import json
 from pathlib import Path
@@ -51,7 +52,59 @@ def get_ripestat(url):
                 raise
 
 
+AD_BASE = f"https://raw.githubusercontent.com/{REPO}/test-ads/ads/"
+AD_LIMITS = {"ru": (280, 1800), "global": (650, 3500)}
+AD_DOMAIN = re.compile(r"(?=.{3,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+(?:[a-z]{2,63}|xn--[a-z0-9-]{2,59})")
+RUTUBE_ADS = {"a.rutube.ru", "ssp.rutube.ru"}
+PROTECTED = {*DNS_BOOTSTRAP, "alexclubs.com", "github.com", "githubusercontent.com",
+             "telegram.org", "apple.com", "vk.com", "youtube.com", "google.com",
+             "yandex.ru", "rutube.ru", "rtbcdn.ru", "ai"}
+
+
+@lru_cache(maxsize=8)
+def read_ad_list(revision, name):
+    # Accept data only. Never execute build code from the filter branch.
+    if not re.fullmatch(r"[0-9a-f]{40}", revision) or name not in AD_LIMITS:
+        raise ValueError("Unexpected ad source")
+    path = f"ads/{name}.list"
+    local = subprocess.run(["git", "show", f"{revision}:{path}"], cwd=Path(__file__).parent,
+                           capture_output=True, text=True, timeout=12)
+    if not local.returncode:
+        return local.stdout
+    url = f"https://raw.githubusercontent.com/{REPO}/{revision}/{path}"
+    for attempt in range(3):
+        try:
+            return get(url)
+        except subprocess.CalledProcessError:
+            if attempt == 2:
+                raise
+            time.sleep(1 + attempt)
+
+
+def ad_entries(revision, name):
+    text = read_ad_list(revision, name)
+    if len(text) > 512_000:
+        raise ValueError("Oversized ad list")
+    entries = []
+    for line in text.splitlines():
+        if line.startswith("#") or not line:
+            continue
+        kind, _, host = line.partition(",")
+        if kind not in ("DOMAIN", "DOMAIN-SUFFIX") or not AD_DOMAIN.fullmatch(host):
+            raise ValueError("Invalid ad list entry")
+        if any(host == root or host.endswith("." + root) for root in PROTECTED):
+            if name != "ru" or kind != "DOMAIN" or host not in RUTUBE_ADS:
+                raise ValueError(f"Protected host in ad list: {host}")
+        entries.append((kind, host))
+    low, high = AD_LIMITS[name]
+    if not low <= len(entries) <= high or len(set(entries)) != len(entries):
+        raise ValueError(f"Invalid {name} filter size or duplicate entries")
+    return entries
+
+
 def parse(text):
+    revisions = re.findall(r"^# Happ ad lists revision: ([0-9a-f]{40})$", text, re.M)
+    lists = []
     section = ""
     rules = []
     for number, raw in enumerate(text.splitlines(), 1):
@@ -65,6 +118,24 @@ def parse(text):
             continue
         fields = [part.strip() for part in line.split(",")]
         kind = fields[0]
+        if kind == "RULE-SET" or fields[2:3] == ["REJECT"]:
+            if rules and rules[-1]["action"] != "REJECT":
+                raise ValueError("All block rules must precede routing rules")
+            if len(fields) != 3 or fields[2] != "REJECT":
+                raise ValueError("Only REJECT ad lists are supported")
+            if kind == "RULE-SET":
+                name = next((k for k in AD_LIMITS if fields[1] == AD_BASE + k + ".list"), None)
+                if not name or name in lists or len(revisions) != 1:
+                    raise ValueError("Unexpected, repeated or unpinned rule set")
+                lists.append(name)
+                items = ad_entries(revisions[0], name)
+            elif kind in ("DOMAIN", "DOMAIN-SUFFIX") and AD_DOMAIN.fullmatch(fields[1]):
+                items = [(kind, fields[1])]
+            else:
+                raise ValueError("Only domain-based REJECT rules are supported")
+            for typ, host in items:
+                rules.append({"kind": typ, "value": host, "action": "REJECT", "line": number})
+            continue
         if kind == "FINAL":
             if fields != ["FINAL", "DIRECT"]:
                 raise ValueError("This converter requires FINAL,DIRECT")
@@ -77,6 +148,19 @@ def parse(text):
         if fields[3:] not in ([], ["no-resolve"]):
             raise ValueError(f"Unsupported options at {number}: {line}")
         rules.append({"kind": kind, "value": fields[1].lower(), "action": fields[2], "line": number})
+    if (lists or revisions) and lists != list(AD_LIMITS):
+        raise ValueError("Both ad lists are required in RU/global order")
+    if lists:
+        # A new exact exception must never appear effective while a higher
+        # priority blocker silently overrides it on both clients.
+        exact = {r["value"] for r in rules if r["action"] == "REJECT" and r["kind"] == "DOMAIN"}
+        suffix = {r["value"] for r in rules if r["action"] == "REJECT" and r["kind"] == "DOMAIN-SUFFIX"}
+        for r in rules:
+            if r["kind"] == "DOMAIN" and r["action"] != "REJECT":
+                host = r["value"]
+                names = host.split(".")
+                if host in exact or any(".".join(names[i:]) in suffix for i in range(len(names))):
+                    raise ValueError(f"Exact route shadowed by an ad filter: {host}")
     if not rules or rules[-1]["kind"] != "FINAL":
         raise ValueError("Missing final DIRECT rule")
     return rules
@@ -172,7 +256,7 @@ def build(source, asn_data, metadata):
         if index > last_proxy:
             omitted.append(rule)
             continue
-        key = "Proxy" if action == "PROXY" else "Direct"
+        key = {"DIRECT": "Direct", "PROXY": "Proxy", "REJECT": "Block"}[action]
         if kind in DOMAIN_TYPES:
             profile[key + "Sites"].append(DOMAIN_TYPES[kind] + value)
         elif kind in {"IP-CIDR", "IP-CIDR6"}:
@@ -186,6 +270,10 @@ def build(source, asn_data, metadata):
             raise ValueError(f"Rule requires manual ordering review: {rule}")
     # These are operational exceptions, not additional destinations sent via
     # the VPN. Runtime precedence against Happ's own DNS rules needs a device test.
+    if profile["BlockSites"]:
+        profile["RouteOrder"] = "block-direct-proxy"
+        if len(profile["BlockSites"]) != len(set(profile["BlockSites"])):
+            raise ValueError("Duplicate block rules")
     profile["DirectSites"].extend("full:" + host for host in DNS_BOOTSTRAP)
     profile["DirectSites"].append("full:" + LIVESYNC_HOST)
     profile["DirectIp"].extend(address + "/32" for address in DNS_BOOTSTRAP.values())

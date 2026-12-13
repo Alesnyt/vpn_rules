@@ -165,7 +165,14 @@ def verify_bundle(bundle):
     assert profile["Geositeurl"] == BASE + "/geosite.dat"
     assert profile["Geoipurl"] == BASE + "/geoip.dat"
     assert profile["GlobalProxy"] == "false"
-    assert profile["BlockSites"] == profile["BlockIp"] == []
+    assert profile["BlockIp"] == [] and "ALEXCLUBS-BLOCK" not in ips
+    if flat["BlockSites"]:
+        assert profile["BlockSites"] == ["geosite:alexclubs-block"]
+        assert profile["RouteOrder"] == "block-direct-proxy"
+        assert sites["ALEXCLUBS-BLOCK"] == flat["BlockSites"]
+        assert manifest["counts"]["BlockSites"] == len(flat["BlockSites"])
+    else:
+        assert profile["BlockSites"] == [] and "ALEXCLUBS-BLOCK" not in sites
     assert "cloudflare" not in json.dumps(profile).lower()
     assert "1.1.1.1" not in json.dumps(profile)
     assert "UpdateUrl" not in profile
@@ -184,6 +191,29 @@ def verify_bundle(bundle):
 
 
 class RemoteTests(unittest.TestCase):
+    def test_active_ad_rules(self):
+        from build_profile import parse
+        source = (ROOT.parent / "vpn_rules.conf").read_text()
+        rules = parse(source)
+        blocked = [r for r in rules if r["action"] == "REJECT"]
+        self.assertGreater(len(blocked), 1000)
+        self.assertEqual(rules[:len(blocked)], blocked)
+        exact = {r["value"] for r in blocked if r["kind"] == "DOMAIN"}
+        self.assertTrue({"ssp.hybrid.ai", "dm-eu.hybrid.ai", "app.gravityads.ai"} <= exact)
+        for change in (source.replace("/ads/ru.list", "/ads/other.list"),
+                       source.replace("ru.list,REJECT", "ru.list,PROXY"),
+                       source.replace("[Rule]", "[Rule]\nDOMAIN,other.example,DIRECT"),
+                       source.replace("# Happ ad lists revision:", "# missing:")):
+            with self.assertRaises(ValueError):
+                parse(change)
+
+    def test_block_roundtrip_and_priority(self):
+        source = SOURCE.replace("[Rule]", "[Rule]\nDOMAIN,ads.example.org,REJECT\nDOMAIN-SUFFIX,ads.example.net,REJECT")
+        bundle = make_bundle(source, ASNS, META)
+        verify_bundle(bundle)
+        self.assertEqual(decode(bundle["geosite.dat"], True)["ALEXCLUBS-BLOCK"],
+                         ["full:ads.example.org", "domain:ads.example.net"])
+
     def test_binary_roundtrip_and_profile(self):
         verify_bundle(make_bundle(SOURCE, ASNS, META))
 
@@ -314,8 +344,22 @@ class RemoteTests(unittest.TestCase):
                      'lf3-static.bytednsdoc.com'):
             self.assertTrue(any(domain_match(p, host) for p in flat["ProxySites"]), host)
         baseline = make_bundle(SOURCE, ASNS, META)
-        self.assertEqual(bundle["profile.json"], baseline["profile.json"])
-        self.assertEqual(bundle["IMPORT-HAPP.txt"], baseline["IMPORT-HAPP.txt"])
+        # Only the ad group and its priority may change in the existing shell.
+        old = json.loads(baseline["profile.json"])
+        expected = {**old, "RouteOrder": "block-direct-proxy", "BlockSites": ["geosite:alexclubs-block"]}
+        self.assertEqual(json.loads(bundle["profile.json"]), expected)
+        self.assertEqual(json.loads(base64.b64decode(
+            bundle["IMPORT-HAPP.txt"].strip().split(b"happ://routing/add/")[1])), expected)
+        for tag in ("full:ssp.hybrid.ai", "full:dm-eu.hybrid.ai", "full:app.gravityads.ai",
+                    "domain:an.yandex.ru", "domain:doubleclick.net"):
+            self.assertIn(tag, flat["BlockSites"])
+            self.assertNotIn(tag, flat["DirectSites"] + flat["ProxySites"])
+        changed = source.replace("[Rule]", "[Rule]\nDOMAIN,ad-probe.invalid,REJECT")
+        after = make_bundle(changed, asns, META)
+        verify_bundle(after)
+        self.assertEqual(bundle["IMPORT-HAPP.txt"], after["IMPORT-HAPP.txt"])
+        self.assertEqual(bundle["geoip.dat"], after["geoip.dat"])
+        self.assertNotEqual(bundle["geosite.dat"], after["geosite.dat"])
 
     def test_subscription_release_version_without_policy_change(self):
         first = make_bundle(SOURCE, ASNS, META)

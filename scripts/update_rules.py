@@ -13,6 +13,7 @@ import argparse
 from pathlib import Path
 import re
 import sys
+import subprocess
 from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -110,7 +111,7 @@ def already_proxy(domain: str, proxy: list[tuple[str, str]]) -> bool:
 
 def select_domains(manual: str, feeds: dict[str, str]) -> list[str]:
     direct = manual_patterns(manual, "DIRECT")
-    proxy = manual_patterns(manual, "PROXY")
+    proxy = manual_patterns(manual, "PROXY") + manual_patterns(manual, "REJECT")
     selected: set[str] = set()
     for name, _ in SOURCES:
         if name not in feeds:
@@ -142,6 +143,21 @@ def render(manual: str, domains: list[str]) -> str:
         raise ValueError("Manual configuration must end routing with one FINAL,DIRECT")
     if "[Host]" not in manual or manual.index(ANCHOR) >= manual.index("FINAL,DIRECT"):
         raise ValueError("Unexpected routing order or missing Host section")
+    # The approval tool prepends narrow exceptions directly after [Rule].
+    # Keep that order among exceptions, but always place both ad sets first.
+    head = "[Rule]\n"
+    start = "# Reject listed ad and measurement hosts first."
+    end = "RULE-SET,https://raw.githubusercontent.com/Alesnyt/vpn_rules/test-ads/ads/global.list,REJECT\n"
+    if start in manual:
+        before, body = manual.split(head)
+        approved, ads = body.split(start)
+        if approved.strip():
+            for line in approved.splitlines():
+                if line.strip() and not line.startswith("# Owner approved ") and not re.fullmatch(
+                        r"DOMAIN,[a-z0-9.-]+,(DIRECT|PROXY)", line):
+                    raise ValueError("Unexpected rule before the ad filter")
+            filters, tail = ads.split(end)
+            manual = before + head + start + filters + end + approved + tail
     block = [
         BEGIN,
         "# Sources: " + ", ".join(name for name, _ in SOURCES),
@@ -160,13 +176,28 @@ def build(manual: str, feeds: dict[str, str]) -> str:
     return render(manual, select_domains(manual, feeds))
 
 
+def pin_ad_lists(config: str) -> str:
+    # Shadowrocket refreshes both remote RULE-SETs directly. Keep Happ's
+    # snapshot reproducible and bump LastUpdated even on an ads-only change.
+    marker = "# Russian and Cyrillic ad servers"
+    if config.count(marker) != 1:
+        raise ValueError("Missing or ambiguous ad-list anchor")
+    ref = "refs/heads/test-ads"
+    revision, name = subprocess.check_output(
+        ["git", "ls-remote", "--exit-code", "https://github.com/Alesnyt/vpn_rules.git", ref],
+        text=True, timeout=35).strip().split()
+    if name != ref or not re.fullmatch(r"[0-9a-f]{40}", revision):
+        raise ValueError("Invalid ad list revision")
+    return config.replace(marker, f"# Happ ad lists revision: {revision}\n" + marker)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true", help="fail if published file differs")
     args = ap.parse_args()
     manual = BASE.read_text(encoding="utf-8")
     feeds = {name: fetch_source(url) for name, url in SOURCES}
-    generated = build(manual, feeds)
+    generated = pin_ad_lists(build(manual, feeds))
     if args.check:
         if not OUTPUT.exists() or OUTPUT.read_text(encoding="utf-8") != generated:
             print("vpn_rules.conf differs from current upstream lists", file=sys.stderr)

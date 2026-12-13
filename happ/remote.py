@@ -51,7 +51,8 @@ def integer(field, value):
 
 def encode_sites(flat):
     result = b""
-    for group in GROUPS:
+    groups = (*GROUPS, "Block") if flat["BlockSites"] else GROUPS
+    for group in groups:
         entry = blob(1, "ALEXCLUBS-" + group.upper())
         for item in flat[group + "Sites"]:
             kind, value = item.split(":", 1)
@@ -86,7 +87,22 @@ def ip_match(address, prefixes):
 
 def validate_mapping(source, asns, flat):
     """Refuse unsupported policy reordering instead of silently changing routing."""
-    rules = parse_for_happ(source)
+    parsed = parse_for_happ(source)
+    # Both clients apply the entire domain block group before any other
+    # decisions. Compare typed patterns exactly, then test the remainder
+    # independently so blocked samples cannot hide unrelated routing drift.
+    blocked = [DOMAIN_TYPES[r["kind"]] + r["value"] for r in parsed if r["action"] == "REJECT"]
+    if blocked != flat["BlockSites"] or flat.get("BlockIp"):
+        raise ValueError("Block group differs from source")
+    if blocked:
+        if flat.get("RouteOrder") != "block-direct-proxy":
+            raise ValueError("Incorrect block priority")
+        for host in (*DNS_BOOTSTRAP, "ru.alexclubs.com", "alexclubs.com", "raw.githubusercontent.com",
+                     "rutube.ru", "pic.rutube.ru", "goya.rutube.ru", "telegram.org", "youtube.com",
+                     "vk.com", "yandex.ru", "apple.com", "mail.ru", "other.hybrid.ai"):
+            if any(domain_match(p, host) for p in blocked):
+                raise ValueError(f"Protected host blocked: {host}")
+    rules = [r for r in parsed if r["action"] != "REJECT"]
     last_proxy = max(i for i, rule in enumerate(rules) if rule["action"] == "PROXY")
     # Happ's default Direct-before-Proxy group order must preserve first-match.
     # Reject an overlapping PROXY that originally precedes its DIRECT exception.
@@ -158,7 +174,7 @@ def validate_mapping(source, asns, flat):
                 break
         if actual != expected:
             raise ValueError(f"Policy changed for {destination}: {expected} -> {actual}")
-    return {"domain_probes": len(probes), "ip_probes": len(addresses)}
+    return {"domain_probes": len(probes), "ip_probes": len(addresses), "block_patterns": len(blocked)}
 
 
 def make_bundle(source, asns, metadata):
@@ -170,6 +186,8 @@ def make_bundle(source, asns, metadata):
     for group in GROUPS:
         profile[group + "Sites"] = ["geosite:alexclubs-" + group.lower()]
         profile[group + "Ip"] = ["geoip:alexclubs-" + group.lower()]
+    if flat["BlockSites"]:
+        profile["BlockSites"] = ["geosite:alexclubs-block"]
     compact = json.dumps(profile, ensure_ascii=False, separators=(",", ":"))
     # The manually imported shell stays stable. Subscription delivery adds only
     # a version stamp so Happ re-fetches unchanged GeoSite/GeoIP URLs on a release.
@@ -181,7 +199,7 @@ def make_bundle(source, asns, metadata):
     subscription_compact = json.dumps(subscription_profile, ensure_ascii=False, separators=(",", ":"))
     def pretty(value):
         return (json.dumps(value, ensure_ascii=False, indent=2) + "\n").encode()
-    rules = {key: flat[key] for key in ("DirectSites", "DirectIp", "ProxySites", "ProxyIp")}
+    rules = {key: flat[key] for key in ("DirectSites", "DirectIp", "ProxySites", "ProxyIp", "BlockSites")}
     bundle = {
         "geosite.dat": encode_sites(flat), "geoip.dat": encode_ips(flat),
         "profile.json": pretty(profile), "rules.json": pretty(rules),
@@ -189,6 +207,9 @@ def make_bundle(source, asns, metadata):
         "IMPORT-HAPP.txt": ("happ://routing/add/" + base64.b64encode(compact.encode()).decode() + "\n").encode(),
         "SUBSCRIPTION-HAPP.txt": ("happ://routing/add/" + base64.b64encode(subscription_compact.encode()).decode() + "\n").encode(),
         "README.md": ("# AlexClubs Selective — обновляемые списки Happ\n\n"
+                      "Фильтры рекламы AdGuard DNS и HaGeZi Light распространяются по GPL-3.0. "
+                      "[Источники и изменения](https://github.com/Alesnyt/vpn_rules/tree/test-ads/ads), "
+                      "[лицензия](https://github.com/Alesnyt/vpn_rules/blob/test-ads/ads/COPYING).\n\n"
                       "Эта ветка содержит результаты автоматической сборки. Не редактировать вручную.\n\n"
                       "Исходник: [vpn_rules.conf](https://github.com/Alesnyt/vpn_rules/blob/main/vpn_rules.conf).\n\n"
                       "[Установка, обновления и отключение](https://github.com/Alesnyt/vpn_rules/blob/main/happ/REMOTE.md).\n\n"
@@ -205,6 +226,8 @@ def make_bundle(source, asns, metadata):
         "subscription_profile_version": version,
         "asn_note": "RIPEstat observed BGP prefix snapshot; refreshed on build, not live ASN matching",
         "dns_bootstrap_direct": DNS_BOOTSTRAP,
+        "ads_revision": next((line.split()[-1] for line in source.splitlines()
+                              if line.startswith("# Happ ad lists revision: ")), None),
         "files": {name: {"bytes": len(content), "sha256": hashlib.sha256(content).hexdigest()}
                   for name, content in bundle.items()},
     }
