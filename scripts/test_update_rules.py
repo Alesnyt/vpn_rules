@@ -112,12 +112,15 @@ class GeneratorTests(unittest.TestCase):
     def test_rutube_ad_hosts_and_playback(self):
         data = build(MANUAL, fixture_feeds())
         for host in ("bs.serving-sys.ru", "slot.bs.serving-sys.ru",
-                     "ds.serving-sys.ru", "ads.gpm-ssp.ru"):
+                     "ds.serving-sys.ru", "ads.gpm-ssp.ru", "yast.rutube.ru",
+                     "goya.rutube.ru", "adlooxtracking.ru", "j.adlooxtracking.ru"):
             with self.subTest(host=host):
                 self.assertEqual(decide(data, host), "REJECT")
         for host in ("serving-sys.ru", "other.serving-sys.ru", "slot.ds.serving-sys.ru",
                      "gpm-ssp.ru", "slot.ads.gpm-ssp.ru", "rutube.ru", "static.rutube.ru",
-                     "pic.rtbcdn.ru", "river-1.rutube.ru", "video.rtbcdn.ru"):
+                     "pic.rtbcdn.ru", "river-1.rutube.ru", "video.rtbcdn.ru",
+                     "bl.rutube.ru", "pic.rutube.ru", "river-ntv-rtk-d450.rtbcdn.ru",
+                     "child.goya.rutube.ru", "child.yast.rutube.ru", "notadlooxtracking.ru"):
             with self.subTest(host=host):
                 self.assertEqual(decide(data, host), "DIRECT")
 

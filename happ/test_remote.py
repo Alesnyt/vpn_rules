@@ -200,12 +200,23 @@ class RemoteTests(unittest.TestCase):
         self.assertEqual(rules[:len(blocked)], blocked)
         exact = {r["value"] for r in blocked if r["kind"] == "DOMAIN"}
         self.assertTrue({"ssp.hybrid.ai", "dm-eu.hybrid.ai", "app.gravityads.ai"} <= exact)
+        self.assertEqual({h for h in exact if h.endswith(".rutube.ru")},
+                         {"a.rutube.ru", "ssp.rutube.ru", "yast.rutube.ru", "goya.rutube.ru"})
+        suffixes = {r["value"] for r in blocked if r["kind"] == "DOMAIN-SUFFIX"}
+        self.assertTrue({"adlooxtracking.com", "adlooxtracking.ru", "weborama-tech.ru"} <= suffixes)
+        self.assertEqual(len(blocked), len(exact | suffixes))
         for change in (source.replace("/ads/ru.list", "/ads/other.list"),
                        source.replace("ru.list,REJECT", "ru.list,PROXY"),
                        source.replace("[Rule]", "[Rule]\nDOMAIN,other.example,DIRECT"),
                        source.replace("# Happ ad lists revision:", "# missing:")):
             with self.assertRaises(ValueError):
                 parse(change)
+
+    def test_refuse_rutube_media_and_suffix(self):
+        for rule in ("DOMAIN-SUFFIX,goya.rutube.ru", "DOMAIN-SUFFIX,yast.rutube.ru",
+                     "DOMAIN,bl.rutube.ru", "DOMAIN,static.rtbcdn.ru", "DOMAIN,video.rutube.ru"):
+            with self.subTest(rule=rule), self.assertRaisesRegex(ValueError, "RUTUBE"):
+                make_bundle(SOURCE.replace("[Rule]", "[Rule]\n" + rule + ",REJECT"), ASNS, META)
 
     def test_block_roundtrip_and_priority(self):
         source = SOURCE.replace("[Rule]", "[Rule]\nDOMAIN,ads.example.org,REJECT\nDOMAIN-SUFFIX,ads.example.net,REJECT")

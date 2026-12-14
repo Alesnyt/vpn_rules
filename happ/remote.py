@@ -97,8 +97,17 @@ def validate_mapping(source, asns, flat):
     if blocked:
         if flat.get("RouteOrder") != "block-direct-proxy":
             raise ValueError("Incorrect block priority")
+        for pattern in blocked:
+            kind, name = pattern.split(":", 1)
+            if name == "rtbcdn.ru" or name.endswith(".rtbcdn.ru"):
+                raise ValueError("Blocked RUTUBE media host")
+            if name.endswith(".rutube.ru") and (kind != "full" or name not in {
+                    "a.rutube.ru", "ssp.rutube.ru", "goya.rutube.ru", "yast.rutube.ru"}):
+                raise ValueError("Unreviewed RUTUBE host or suffix")
         for host in (*DNS_BOOTSTRAP, "ru.alexclubs.com", "alexclubs.com", "raw.githubusercontent.com",
-                     "rutube.ru", "pic.rutube.ru", "goya.rutube.ru", "telegram.org", "youtube.com",
+                     "rutube.ru", "pic.rutube.ru", "bl.rutube.ru", "static.rutube.ru",
+                     "child.goya.rutube.ru", "child.yast.rutube.ru", "rtbcdn.ru", "pic.rtbcdn.ru",
+                     "river-ntv-rtk-d450.rtbcdn.ru", "telegram.org", "youtube.com",
                      "vk.com", "yandex.ru", "apple.com", "mail.ru", "other.hybrid.ai"):
             if any(domain_match(p, host) for p in blocked):
                 raise ValueError(f"Protected host blocked: {host}")
@@ -207,7 +216,7 @@ def make_bundle(source, asns, metadata):
         "IMPORT-HAPP.txt": ("happ://routing/add/" + base64.b64encode(compact.encode()).decode() + "\n").encode(),
         "SUBSCRIPTION-HAPP.txt": ("happ://routing/add/" + base64.b64encode(subscription_compact.encode()).decode() + "\n").encode(),
         "README.md": ("# AlexClubs Selective — обновляемые списки Happ\n\n"
-                      "Рекламные списки собираются из семи разделов AdGuard DNS filter и распространяются по GPL-3.0. "
+                      "Списки включают семь рекламных разделов AdGuard DNS filter и две проверенные записи из Tracking Protection и EasyList. Лицензия GPL-3.0. "
                       "[Источники и изменения](https://github.com/Alesnyt/vpn_rules/tree/test-ads/ads), "
                       "[лицензия](https://github.com/Alesnyt/vpn_rules/blob/test-ads/ads/COPYING).\n\n"
                       "Эта ветка содержит результаты автоматической сборки. Не редактировать вручную.\n\n"
