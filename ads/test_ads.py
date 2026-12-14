@@ -66,8 +66,8 @@ class Ads(unittest.TestCase):
 
     def test_services(self):
         for action, hosts in {
-            'REJECT': 'a.rutube.ru ssp.rutube.ru an.yandex.ru mc.yandex.ru ssp.hybrid.ai dm-eu.hybrid.ai app.gravityads.ai www.googleadservices.com ads.adfox.ru',
-            'DIRECT': 'rutube.ru www.rutube.ru video.rutube.ru pic.rutube.ru goya.rutube.ru yast.rutube.ru other.a.rutube.ru static.rtbcdn.ru login.rutube.ru vk.com id.vk.com mail.ru passport.yandex.ru music.yandex.ru sber.ru gosuslugi.ru cloud.vk.ru alexclubs.com',
+            'REJECT': 'a.rutube.ru ssp.rutube.ru wcm.weborama-tech.ru data00.adlooxtracking.com an.yandex.ru mc.yandex.ru ssp.hybrid.ai dm-eu.hybrid.ai app.gravityads.ai www.googleadservices.com ads.adfox.ru',
+            'DIRECT': 'rutube.ru www.rutube.ru video.rutube.ru pic.rutube.ru bl.rutube.ru test.rutube.ru other.a.rutube.ru static.rtbcdn.ru login.rutube.ru vk.com id.vk.com mail.ru passport.yandex.ru music.yandex.ru sber.ru gosuslugi.ru cloud.vk.ru alexclubs.com',
             'PROXY': 'ru.alexclubs.com raw.githubusercontent.com github.com telegram.org t.me www.instagram.com graph.instagram.com graph.whatsapp.com youtube.com googlevideo.com accounts.google.com other.hybrid.ai redshieldvpn.com',
         }.items():
             for h in hosts.split():
@@ -104,18 +104,42 @@ class Ads(unittest.TestCase):
 ||ad.example.com/path
 ! Source name: AdGuard Tracking Protection filter third-party trackers
 ||analytics.other-site.org^
+||weborama-tech.ru^
+||other.weborama-tech.ru^
+||weborama.com^
+||tns-counter.ru^
 ! Source name: EasyList ad servers
 ||unreviewed.example.org^
+||adlooxtracking.com^
+||adlooxtracking.ru^
+||adlooxtracking.com.evil.example^
 """}
         data = b.generate(self.conf, feeds)
         entries = {line for s in data.values() for line in s.splitlines() if not line.startswith('#')}
         expected = {'DOMAIN,ads-' + str(i) + '.example.org' for i in range(len(b.SECTIONS))}
+        expected.update({'DOMAIN-SUFFIX,weborama-tech.ru','DOMAIN-SUFFIX,adlooxtracking.com'})
         expected.update({'DOMAIN,a.rutube.ru','DOMAIN,ssp.rutube.ru','DOMAIN,promos.example.ru',
                          'DOMAIN,advertisement.example.org','DOMAIN-SUFFIX,network-example.org','DOMAIN,link.ru'})
         self.assertEqual(entries, expected)
         self.assertIn('DOMAIN,promos.example.ru',data['ru'].splitlines())
         with self.assertRaisesRegex(ValueError, 'section missing'):
             b.generate(self.conf, {'adguard': feeds['adguard'].replace('AdGuard Mobile Ads filter', 'Other')})
+
+        for before, after in [
+            ('||weborama-tech.ru^', '||weborama-tech.ru^$third-party'),
+            ('||adlooxtracking.com^', '||other.adlooxtracking.com^'),
+            ('EasyList ad servers', 'EasyList tracking'),
+            ('||weborama-tech.ru^', '||weborama-tech.ru^\n@@||api.weborama-tech.ru^'),
+        ]:
+            with self.subTest(change=after), self.assertRaisesRegex(ValueError, 'measurement'):
+                b.generate(self.conf, {'adguard': feeds['adguard'].replace(before, after)})
+
+    def test_only_reviewed_measurement_roots(self):
+        for group, root in [('ru', 'weborama-tech.ru'), ('global', 'adlooxtracking.com')]:
+            data = dict(self.lists)
+            data[group] = data[group].replace('DOMAIN-SUFFIX,'+root+'\n', 'DOMAIN,'+root+'\n')
+            with self.assertRaisesRegex(ValueError, 'measurement'):
+                b.validate(self.conf, data, self.lists)
 
     def test_delta_guard_and_size(self):
         fewer = dict(self.lists)
@@ -133,7 +157,8 @@ class Ads(unittest.TestCase):
         for extra in ['DOMAIN,rutube.ru','DOMAIN,ru.alexclubs.com','DOMAIN,spoof.example,PROXY',
                       'DOMAIN,host.example/invalid','IP-CIDR,0.0.0.0/0','RULE-SET,example.com',
                       'DOMAIN,bs.serving-sys.ru','DOMAIN-SUFFIX,serving-sys.ru',
-                      'DOMAIN,a.rutube.ru','DOMAIN,accounts.google.com','DOMAIN,1.2.3.4']:
+                      'DOMAIN,a.rutube.ru','DOMAIN-SUFFIX,goya.rutube.ru','DOMAIN-SUFFIX,adlooxtracking.ru',
+                      'DOMAIN,accounts.google.com','DOMAIN,1.2.3.4']:
             bad = dict(self.lists, ru=self.lists['ru']+extra+'\n')
             with self.assertRaises(ValueError):
                 b.validate(self.conf,bad,self.lists)

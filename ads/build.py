@@ -16,7 +16,7 @@ URL = 'https://raw.githubusercontent.com/Alesnyt/vpn_rules/test-ads/'
 FEEDS = {
     'adguard': 'https://adguardteam.github.io/AdGuardSDNSFilter/Filters/filter.txt',
 }
-# Only the advertising sections are eligible. No general tracking/telemetry feeds.
+# The primary sources are dedicated ad-server sections.
 SECTIONS = {
     'AdGuard common Cyrillic filters ad servers': 'ru',
     'AdGuard common Cyrillic filters ad servers first-party': 'ru',
@@ -25,6 +25,12 @@ SECTIONS = {
     'AdGuard Base filter ad servers first-party': 'global',
     'AdGuard Base filter ad servers foreign': 'global',
     'AdGuard Mobile Ads filter ad servers': 'global',
+}
+# Additional sources are mixed-use. Accept only individually reviewed roots in
+# their named sections, never all trackers or all EasyList entries.
+AD_MEASUREMENT = {
+    'AdGuard Tracking Protection filter third-party trackers': {'weborama-tech.ru': 'ru'},
+    'EasyList ad servers': {'adlooxtracking.com': 'global'},
 }
 RT = {'a.rutube.ru', 'ssp.rutube.ru'}
 # A preexisting static REJECT in the pilot is never generated again.
@@ -59,9 +65,10 @@ RULE = re.compile(r'\|\|([a-z0-9.-]+)\^')
 ALLOW = re.compile(r'@@\|\|([a-z0-9.-]+)(?:\^|\$|/|\||$)')
 MULTI = set('com net org edu gov mil ac co ne or go gouv biz info pro app id eu comr'.split())
 LIMITS = {'ru': (1200, 2400), 'global': (6500, 12000)}
-# Three exact or suffix rules on main postdate the frozen pilot config.
+# Additional manual rules on main postdate the frozen pilot config.
 # Never shadow a production decision by a parent or duplicate a manual block.
-MAIN_REJECT = {'bs.serving-sys.ru', 'ds.serving-sys.ru', 'ads.gpm-ssp.ru'}
+MAIN_REJECT = {'bs.serving-sys.ru', 'ds.serving-sys.ru', 'ads.gpm-ssp.ru',
+               'yast.rutube.ru', 'goya.rutube.ru', 'adlooxtracking.ru'}
 MAX_BYTES = 512000
 HEADER = '# AdGuard DNS filter, curated ad-server sections for Shadowrocket\n# GPL-3.0. Sources and changes in ads/README.md, license in ads/COPYING.\n'
 
@@ -130,10 +137,12 @@ def parse(text, grouped):
         if m:
             exceptions.add(m[1])
             continue
-        if grouped and section not in SECTIONS:
+        if grouped and section not in SECTIONS and section not in AD_MEASUREMENT:
             continue
         m = RULE.fullmatch(line)
         if m and valid(m[1]):
+            if grouped and section in AD_MEASUREMENT and m[1] not in AD_MEASUREMENT[section]:
+                continue
             rows[section if grouped else '*'].add(m[1])
     return rows, exceptions
 
@@ -153,7 +162,13 @@ def read_config(conf):
 def generate(conf, feeds):
     rows = read_config(conf)
     ag, allow_a = parse(feeds['adguard'], True)
-    require(set(ag) == set(SECTIONS), 'AdGuard source section missing')
+    require(set(SECTIONS) <= ag.keys(), 'AdGuard source section missing')
+    for section, roots in AD_MEASUREMENT.items():
+        require(roots.keys() <= ag.get(section, set()), 'reviewed ad measurement source missing')
+        for root, group in roots.items():
+            # Use the same host, exception, collision and suffix checks as other networks.
+            target = 'AdGuard common Cyrillic filters ad servers' if group == 'ru' else 'AdGuard Base filter ad servers'
+            ag[target].add(root)
     return select(rows, ag, allow_a)
 
 
@@ -184,6 +199,10 @@ def select(rows, ag, allow_a):
             kind = 'DOMAIN' if exact else 'DOMAIN-SUFFIX'
             candidates.setdefault(host, ('ru' if ru else 'global', kind))
     require(RT <= candidates.keys(), 'RUTUBE host missing from reviewed feeds')
+    for roots in AD_MEASUREMENT.values():
+        for root, group in roots.items():
+            require(candidates.get(root) == (group, 'DOMAIN-SUFFIX'),
+                    'reviewed ad measurement conflict or exception')
     out = {k: [] for k in LIMITS}
     for host, (group, kind) in sorted(candidates.items()):
         if any(candidates.get(p, ('',''))[1] == 'DOMAIN-SUFFIX' for p in parents(host)[1:]):
@@ -212,6 +231,10 @@ def validate(conf, result, previous):
             require(not set(parents(h)) & MAIN_REJECT and not any(x.endswith('.'+h) for x in MAIN_REJECT),
                     'production ad rule collision')
             seen.add(h)
+        for roots in AD_MEASUREMENT.values():
+            for root, group in roots.items():
+                if key == group:
+                    require('DOMAIN-SUFFIX,' + root in items, 'missing reviewed ad measurement rule')
         if key == 'ru':
             require(all('DOMAIN,' + h in items for h in RT), 'missing RUTUBE rules')
     require(not seen.intersection(r[1] for r in rows if r[0] in ('DOMAIN','DOMAIN-SUFFIX')), 'existing route collision')
