@@ -1,6 +1,6 @@
 # AlexClubs Selective — обновляемые списки Happ
 
-Рекламные списки собираются из семи разделов AdGuard DNS filter и распространяются по GPL-3.0. [Источники и изменения](https://github.com/Alesnyt/vpn_rules/tree/test-ads/ads), [лицензия](https://github.com/Alesnyt/vpn_rules/blob/test-ads/ads/COPYING).
+Списки включают семь рекламных разделов AdGuard DNS filter и две проверенные записи из Tracking Protection и EasyList. Лицензия GPL-3.0. [Источники и изменения](https://github.com/Alesnyt/vpn_rules/tree/test-ads/ads), [лицензия](https://github.com/Alesnyt/vpn_rules/blob/test-ads/ads/COPYING).
 
 Эта ветка содержит результаты автоматической сборки. Не редактировать вручную.
 
