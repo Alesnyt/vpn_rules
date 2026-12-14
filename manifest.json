@@ -1,7 +1,7 @@
 {
-  "source_commit": "e0f4c949574a49616438a762baafff7dab2ce409",
-  "source_url": "https://raw.githubusercontent.com/Alesnyt/vpn_rules/e0f4c949574a49616438a762baafff7dab2ce409/vpn_rules.conf",
-  "source_commit_date": "2026-12-14T13:06:55+03:00",
+  "source_commit": "ee794af1d20dce42fb21eacd7b25f735c828ffb4",
+  "source_url": "https://raw.githubusercontent.com/Alesnyt/vpn_rules/ee794af1d20dce42fb21eacd7b25f735c828ffb4/vpn_rules.conf",
+  "source_commit_date": "2026-12-14T13:17:09+03:00",
   "source_sha256": "b2d2cfec407e4bc6c6e8829af43cedc3b9d4f058497ce8c75777569b245c045c",
   "profile_name": "AlexClubs Selective",
   "checks": {
@@ -17,7 +17,7 @@
     "BlockSites": 10566
   },
   "delivery": "Manual stable shell or optional subscription routing/add header with LastUpdated release version",
-  "subscription_profile_version": "1797242815",
+  "subscription_profile_version": "1797243429",
   "asn_note": "RIPEstat observed BGP prefix snapshot; refreshed on build, not live ASN matching",
   "dns_bootstrap_direct": {
     "dns.google": "8.8.8.8",
@@ -51,11 +51,11 @@
     },
     "SUBSCRIPTION-HAPP.txt": {
       "bytes": 1100,
-      "sha256": "a3abe24d155f13d7bfabc6356336d6574dd2a3a9fd8eed14beec7833303fca8d"
+      "sha256": "b97aa4ea0047a523106c9bb497cc90f876bf356e06a0284fca5dd3663cc40a68"
     },
     "README.md": {
-      "bytes": 1360,
-      "sha256": "e922a8820eb60437349d3b794927f4a7ce4c3db7e8ffa0e05351b54e9d7eea46"
+      "bytes": 1408,
+      "sha256": "de0079d740b5dd9caa7ebb6b98971137565a135ed8969cd6f789c36195e12148"
     }
   }
 }
