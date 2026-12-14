@@ -53,7 +53,7 @@ def get_ripestat(url):
 
 
 AD_BASE = f"https://raw.githubusercontent.com/{REPO}/test-ads/ads/"
-AD_LIMITS = {"ru": (280, 1800), "global": (650, 3500)}
+AD_LIMITS = {"ru": (1200, 2400), "global": (6500, 12000)}
 AD_DOMAIN = re.compile(r"(?=.{3,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+(?:[a-z]{2,63}|xn--[a-z0-9-]{2,59})")
 RUTUBE_ADS = {"a.rutube.ru", "ssp.rutube.ru"}
 PROTECTED = {*DNS_BOOTSTRAP, "alexclubs.com", "github.com", "githubusercontent.com",
