@@ -207,7 +207,7 @@ def make_bundle(source, asns, metadata):
         "IMPORT-HAPP.txt": ("happ://routing/add/" + base64.b64encode(compact.encode()).decode() + "\n").encode(),
         "SUBSCRIPTION-HAPP.txt": ("happ://routing/add/" + base64.b64encode(subscription_compact.encode()).decode() + "\n").encode(),
         "README.md": ("# AlexClubs Selective — обновляемые списки Happ\n\n"
-                      "Фильтры рекламы AdGuard DNS и HaGeZi Light распространяются по GPL-3.0. "
+                      "Рекламные списки собираются из семи разделов AdGuard DNS filter и распространяются по GPL-3.0. "
                       "[Источники и изменения](https://github.com/Alesnyt/vpn_rules/tree/test-ads/ads), "
                       "[лицензия](https://github.com/Alesnyt/vpn_rules/blob/test-ads/ads/COPYING).\n\n"
                       "Эта ветка содержит результаты автоматической сборки. Не редактировать вручную.\n\n"
