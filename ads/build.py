@@ -15,7 +15,6 @@ CONFIG = HERE.parent / 'test-vpn_rules.conf'
 URL = 'https://raw.githubusercontent.com/Alesnyt/vpn_rules/test-ads/'
 FEEDS = {
     'adguard': 'https://adguardteam.github.io/AdGuardSDNSFilter/Filters/filter.txt',
-    'hagezidns': 'https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/light.txt',
 }
 # Only the advertising sections are eligible. No general tracking/telemetry feeds.
 SECTIONS = {
@@ -48,6 +47,7 @@ wildberries.ru wb.ru ozon.ru ozon.com avito.ru megafon.ru mts.ru
 aviasales.ru aviasales.com trueconf.ru trueconf.com obsidian.md
 pushwoosh.com sharemefiles.ru mirtesen.ru testdomain12345xyz.com cdn.gallery
 cdnvideo.ru startup-mobile.ap.yandex-net.ru login.ru rustore.ru
+dns.google quad9.net tiktok.com githubcopilot.com fastly.net digitaloceanspaces.com
 branch.io app.link onelink.me adjust.com appsflyer.com appsflyersdk.com
 doubleverify.com captcha.com hcaptcha.com cloudfront.net azureedge.net
 akamaized.net akamai.net amazonaws.com windows.net b-cdn.net cloudflare.net
@@ -58,8 +58,12 @@ HOST = re.compile(r'(?=.{3,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+(?:[
 RULE = re.compile(r'\|\|([a-z0-9.-]+)\^')
 ALLOW = re.compile(r'@@\|\|([a-z0-9.-]+)(?:\^|\$|/|\||$)')
 MULTI = set('com net org edu gov mil ac co ne or go gouv biz info pro app id eu comr'.split())
-LIMITS = {'ru': (280, 1800), 'global': (650, 3500)}
-HEADER = '# AdGuard DNS filter + HaGeZi Multi LIGHT, filtered for Shadowrocket\n# GPL-3.0. Sources and changes in ads/README.md, license in ads/COPYING.\n'
+LIMITS = {'ru': (1200, 2400), 'global': (6500, 12000)}
+# Three exact or suffix rules on main postdate the frozen pilot config.
+# Never shadow a production decision by a parent or duplicate a manual block.
+MAIN_REJECT = {'bs.serving-sys.ru', 'ds.serving-sys.ru', 'ads.gpm-ssp.ru'}
+MAX_BYTES = 512000
+HEADER = '# AdGuard DNS filter, curated ad-server sections for Shadowrocket\n# GPL-3.0. Sources and changes in ads/README.md, license in ads/COPYING.\n'
 
 
 def require(ok, message):
@@ -106,13 +110,9 @@ def download(name):
 
 def check_feed(name, text, now=None):
     head = text.splitlines()[:18]
-    title = {'adguard': '! Title: AdGuard DNS filter', 'hagezidns': "! Title: HaGeZi's Multi LIGHT"}
-    require(any(x.startswith(title[name]) for x in head), name + ' title')
+    require(name == 'adguard' and '! Title: AdGuard DNS filter' in head, 'adguard title')
     stamp = next((x[17:].strip() for x in head if x.startswith('! Last modified: ')), '')
-    if name == 'adguard':
-        modified = dt.datetime.fromisoformat(stamp.replace('Z', '+00:00'))
-    else:
-        modified = dt.datetime.strptime(stamp, '%d %b %Y %H:%M UTC').replace(tzinfo=dt.timezone.utc)
+    modified = dt.datetime.fromisoformat(stamp.replace('Z', '+00:00'))
     age = (now or dt.datetime.now(dt.timezone.utc)) - modified
     require(-dt.timedelta(hours=12) <= age <= dt.timedelta(days=7), name + ' stale or future feed')
     require(50000 < text.count('\n||') < 450000, name + ' unexpected size')
@@ -153,23 +153,25 @@ def read_config(conf):
 def generate(conf, feeds):
     rows = read_config(conf)
     ag, allow_a = parse(feeds['adguard'], True)
-    hz, allow_h = parse(feeds['hagezidns'], False)
     require(set(ag) == set(SECTIONS), 'AdGuard source section missing')
-    require(len(hz['*']) >= 50000, 'HaGeZi input too small')
+    return select(rows, ag, allow_a)
+
+
+def select(rows, ag, allow_a):
     explicit = {r[1] for r in rows if r[0] in ('DOMAIN', 'DOMAIN-SUFFIX')}
-    protected = set(KEEP) | allow_a | allow_h
+    protected = set(KEEP) | allow_a | MAIN_REJECT
     protected.update(r[1] for r in rows if r[0] == 'DOMAIN-SUFFIX' and '.' in r[1])
     # Guard against an upstream parent domain hiding an existing rule.
     ancestors = {v for h in explicit | protected for v in parents(h)}
     static = {r[1] for r in rows[:98]}
     candidates = {}
     for section, group in SECTIONS.items():
-        for host in ag[section] & hz['*']:
+        for host in ag[section]:
             chain = set(parents(host))
             if host in RT:
                 if section != 'AdGuard Russian filter ad servers first-party':
                     continue
-                require(not chain & (allow_a | allow_h | static), 'RUTUBE exception')
+                require(not chain & (allow_a | static), 'RUTUBE exception')
                 candidates[host] = ('ru', 'DOMAIN')
                 continue
             if host in ancestors or chain & (protected | static):
@@ -177,7 +179,9 @@ def generate(conf, feeds):
             if host.split('.')[0] in ('login','auth','oauth','authv2','dns','sso','id','pay','api','captcha','payment','passport','account','accounts','push','ocsp','crl'):
                 continue
             ru = group == 'ru' or host.endswith(('.ru','.su','.xn--p1ai'))
-            kind = 'DOMAIN' if 'first-party' in section or host.count('.') > 1 else 'DOMAIN-SUFFIX'
+            # link.ru also covers unrelated redirect subdomains. Match its apex only.
+            exact = 'first-party' in section or host.count('.') > 1 or host == 'link.ru'
+            kind = 'DOMAIN' if exact else 'DOMAIN-SUFFIX'
             candidates.setdefault(host, ('ru' if ru else 'global', kind))
     require(RT <= candidates.keys(), 'RUTUBE host missing from reviewed feeds')
     out = {k: [] for k in LIMITS}
@@ -195,6 +199,7 @@ def validate(conf, result, previous):
     for key, (low, high) in LIMITS.items():
         data = result[key]
         require(data.startswith(HEADER), 'unexpected header')
+        require(len(data.encode('utf-8')) <= MAX_BYTES, 'ad list too large')
         items = data[len(HEADER):].splitlines()
         require(low <= len(items) <= high and len(items) == len(set(items)), key + ' count')
         if previous:
@@ -204,10 +209,13 @@ def validate(conf, result, previous):
             kind, h = item.split(',')
             require(kind in ('DOMAIN','DOMAIN-SUFFIX') and valid(h) and h not in seen, 'invalid or duplicate rule')
             require(not set(parents(h)) & KEEP or (key == 'ru' and h in RT and kind=='DOMAIN'), 'protected domain')
+            require(not set(parents(h)) & MAIN_REJECT and not any(x.endswith('.'+h) for x in MAIN_REJECT),
+                    'production ad rule collision')
             seen.add(h)
         if key == 'ru':
             require(all('DOMAIN,' + h in items for h in RT), 'missing RUTUBE rules')
     require(not seen.intersection(r[1] for r in rows if r[0] in ('DOMAIN','DOMAIN-SUFFIX')), 'existing route collision')
+    require(not any(parent in seen for host in KEEP for parent in parents(host)), 'protected parent')
 
 
 def main():

@@ -73,12 +73,66 @@ class Ads(unittest.TestCase):
             for h in hosts.split():
                 self.assertEqual(self.decide(h),action,h)
 
+    def test_single_source_and_scope(self):
+        self.assertEqual(set(b.FEEDS), {'adguard'})
+        feeds = {'adguard': '\n'.join(
+            '! Source name: ' + section + '\n||ads-' + str(i) + '.example.org^'
+            for i, section in enumerate(b.SECTIONS)) + """
+! Source name: AdGuard Russian filter ad servers first-party
+||a.rutube.ru^
+||ssp.rutube.ru^
+||static.rutube.ru^
+||promos.example.ru^
+! Source name: AdGuard Base filter ad servers
+||advertisement.example.org^
+||network-example.org^
+||link.ru^
+||ad.authsafe-example.org^
+@@||authsafe-example.org^
+||sponsor-example.org^
+@@||login.sponsor-example.org^
+||accounts.google.com^
+||ads.github.io^
+||ads.fastly.net^
+||bs.serving-sys.ru^
+||serving-sys.ru^
+||api.generic-host.org^
+||foo.invalid^
+||1.2.3.4^
+||co.uk^
+||unsafe.org^$third-party
+||ad.example.com/path
+! Source name: AdGuard Tracking Protection filter third-party trackers
+||analytics.other-site.org^
+! Source name: EasyList ad servers
+||unreviewed.example.org^
+"""}
+        data = b.generate(self.conf, feeds)
+        entries = {line for s in data.values() for line in s.splitlines() if not line.startswith('#')}
+        expected = {'DOMAIN,ads-' + str(i) + '.example.org' for i in range(len(b.SECTIONS))}
+        expected.update({'DOMAIN,a.rutube.ru','DOMAIN,ssp.rutube.ru','DOMAIN,promos.example.ru',
+                         'DOMAIN,advertisement.example.org','DOMAIN-SUFFIX,network-example.org','DOMAIN,link.ru'})
+        self.assertEqual(entries, expected)
+        self.assertIn('DOMAIN,promos.example.ru',data['ru'].splitlines())
+        with self.assertRaisesRegex(ValueError, 'section missing'):
+            b.generate(self.conf, {'adguard': feeds['adguard'].replace('AdGuard Mobile Ads filter', 'Other')})
+
+    def test_delta_guard_and_size(self):
+        fewer = dict(self.lists)
+        lines = fewer['global'].splitlines(keepends=True)
+        fewer['global'] = ''.join(lines[:int(len(lines)*.79)])
+        with self.assertRaisesRegex(ValueError, 'over 20%'):
+            b.validate(self.conf, fewer, self.lists)
+        with self.assertRaisesRegex(ValueError, 'too large'):
+            b.validate(self.conf, dict(self.lists, ru=self.lists['ru']+'x'*b.MAX_BYTES), self.lists)
+
     def test_reject_broken_or_unsafe_updates(self):
         for broken in ('', '<html>error</html>', '||ad.example^\n'):
             with self.assertRaises(ValueError):
                 b.check_feed('adguard', broken)
         for extra in ['DOMAIN,rutube.ru','DOMAIN,ru.alexclubs.com','DOMAIN,spoof.example,PROXY',
                       'DOMAIN,host.example/invalid','IP-CIDR,0.0.0.0/0','RULE-SET,example.com',
+                      'DOMAIN,bs.serving-sys.ru','DOMAIN-SUFFIX,serving-sys.ru',
                       'DOMAIN,a.rutube.ru','DOMAIN,accounts.google.com','DOMAIN,1.2.3.4']:
             bad = dict(self.lists, ru=self.lists['ru']+extra+'\n')
             with self.assertRaises(ValueError):
