@@ -109,6 +109,18 @@ class GeneratorTests(unittest.TestCase):
         self.assertIn("[Host]\nlocalhost = 127.0.0.1", published)
         self.assertTrue(published.endswith("\n"))
 
+    def test_rutube_ad_hosts_and_playback(self):
+        data = build(MANUAL, fixture_feeds())
+        for host in ("bs.serving-sys.ru", "slot.bs.serving-sys.ru",
+                     "ds.serving-sys.ru", "ads.gpm-ssp.ru"):
+            with self.subTest(host=host):
+                self.assertEqual(decide(data, host), "REJECT")
+        for host in ("serving-sys.ru", "other.serving-sys.ru", "slot.ds.serving-sys.ru",
+                     "gpm-ssp.ru", "slot.ads.gpm-ssp.ru", "rutube.ru", "static.rutube.ru",
+                     "pic.rtbcdn.ru", "river-1.rutube.ru", "video.rtbcdn.ru"):
+            with self.subTest(host=host):
+                self.assertEqual(decide(data, host), "DIRECT")
+
     def test_ad_child_does_not_remove_proxy_parent(self):
         manual = MANUAL.replace("DOMAIN-SUFFIX,an.yandex.ru,REJECT",
                                 "DOMAIN-SUFFIX,ads.videos.example,REJECT\nDOMAIN-SUFFIX,an.yandex.ru,REJECT")
