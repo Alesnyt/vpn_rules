@@ -2,7 +2,6 @@
 # GPL-3.0. Sources and changes in ads/README.md, license in ads/COPYING.
 DOMAIN,000c34b44b.1c3139f0ca.com
 DOMAIN,006cdb072c.57b7c28578.com
-DOMAIN,00ef400e98.3a1ebd5d26.com
 DOMAIN,014092798f.3d721db5a7.com
 DOMAIN,01466b626e.b173280abe.com
 DOMAIN,01a3500ed0.3bfff8a34d.com
@@ -47,13 +46,13 @@ DOMAIN,10f08b9ab4.d033093f1f.com
 DOMAIN-SUFFIX,1100ad.com
 DOMAIN,111nru7.khmyiz1v6pwj6h3.cyou
 DOMAIN,12114200.pix-cdn.org
-DOMAIN,12454f109f.69b22afb80.com
 DOMAIN,130e7eb7f1.57626432d9.com
 DOMAIN,138124e964.eda4dc1ffe.com
 DOMAIN,13cb.xug8mp4pjugqbrqupnf.cyou
 DOMAIN,13jhmpv.3yr8vql5go73y864.cyou
 DOMAIN,1461ff57a0.3f38ffbdb5.com
 DOMAIN,147wei5b.2whnf9i15wthlf8.cyou
+DOMAIN,14912224a7.48328f40df.com
 DOMAIN,14e1y82y.7ek4h9l8yqpxtz1.cyou
 DOMAIN,14ef16fec4.47757e9455.com
 DOMAIN-SUFFIX,152media.cloud
@@ -73,6 +72,7 @@ DOMAIN,1a0886d72a.0b206686c8.com
 DOMAIN,1a28484fbe.e452be28aa.com
 DOMAIN,1a6a20f64d.6f48d808f9.com
 DOMAIN,1a9cb1c203.7d7a497317.com
+DOMAIN,1ad397fd59.10b68222ab.com
 DOMAIN,1b.ej5lycf66bpn68v.cyou
 DOMAIN,1b1626eb9f.b0e81fb2f1.com
 DOMAIN,1b1cac0e0b.cea95c1acd.com
@@ -126,10 +126,12 @@ DOMAIN,1zfbtu1.9ovvpjnlh594rm5.cyou
 DOMAIN,2.wlh5qkpyf6ueq8m8q662ceqinxvw.cyou
 DOMAIN,201c741203.c40e234db8.com
 DOMAIN,2055dcda4a.fd4d94c6f7.com
+DOMAIN,20cc829ee5.6b5a22a28f.com
 DOMAIN,20f866afaf.069667261e.com
 DOMAIN,2155m53q.tetmpeq9tpwtlqznpxn1v9.cyou
 DOMAIN,225c.wrmuzkc7bbz4qo769u4tx7wehbf.cyou
 DOMAIN,2269plp.25lq2mqfzukik8tm37g7tip7.cyou
+DOMAIN,23e7560cb7.7d7678297c.com
 DOMAIN,24.yuyjqpt7mfvtzwe5nbe5w8jozlhyo.cyou
 DOMAIN,247cb0df2a.afb3883eb4.com
 DOMAIN-SUFFIX,247realmedia.com
@@ -148,6 +150,7 @@ DOMAIN,298fb33b69.c51722c218.com
 DOMAIN,29b0156692.e2d8db7931.com
 DOMAIN,29pt.7ipjpgy1nz4bzqx4y9q4r45cz4jy.cyou
 DOMAIN,2a6309815e.ff3e9ccfa0.com
+DOMAIN,2ab71df24a.69bf22a94d.com
 DOMAIN,2b294985f3.900f3c4717.com
 DOMAIN,2bw4t9b.gh82uommqv3lvpcmgk.cyou
 DOMAIN,2ce2.gulroi75yypi5vgvw9p3o.cyou
@@ -173,6 +176,7 @@ DOMAIN-SUFFIX,2v378cds.xyz
 DOMAIN,2vfpjcpy351cwug.63xr7vjq6v9xhp.cyou
 DOMAIN,2wygltrjq1.h79xho6zgijze24hv94.cyou
 DOMAIN-SUFFIX,2ykz4plj.xyz
+DOMAIN,3.pcc52knc4pbtfl8kj8zb9z8hhyck8l9nz57.cyou
 DOMAIN,3082420b7f.eeb201e6da.com
 DOMAIN,30d531d490.87298ce120.com
 DOMAIN,310d07a348.27ec4b6fcf.com
@@ -180,7 +184,6 @@ DOMAIN,31d13b8840.399a0014f6.com
 DOMAIN,32qc.fqw51yym395k97lx13t3xry5xeej9htr61n.cyou
 DOMAIN,33648b3a5d.ee30f51e20.com
 DOMAIN,3379h3b2towm1xpwpcy3vp6o.7u3eikn3hqz12ql.cyou
-DOMAIN,33bbaf45e4.f9fd639740.com
 DOMAIN,33c72m46g9rv9v3g8t.xb16ehrpkc5pfcify6hqx.cyou
 DOMAIN,33e575cb57.a02e31b105.com
 DOMAIN-SUFFIX,33ewu7kr.xyz
@@ -219,6 +222,7 @@ DOMAIN,3cd1290174.3d6a6c3707.com
 DOMAIN,3cvwj7t.7oghv2hogb283eu1gzqp7bzt7j.cyou
 DOMAIN,3d2745ed03.3d1748faa0.com
 DOMAIN,3d384adfa5.2fff70a932.com
+DOMAIN,3d4c1bb9c7.d9ef0f4b2d.com
 DOMAIN,3d7e6537d9.e2f41760b0.com
 DOMAIN,3da400e3ed.1f2c6ca393.com
 DOMAIN,3eac26c533.3e0d59c264.com
@@ -254,7 +258,9 @@ DOMAIN,4.euwkfqqzxclenj.cyou
 DOMAIN,4.gukj8k9h8oxi44c.cyou
 DOMAIN,4.kbghzv63rtjnzx3m.cyou
 DOMAIN,4.luue6en2mkihm6zk.cyou
+DOMAIN,4.n2hxijmkv1emmxzc.cyou
 DOMAIN,4.n8mqz1u273he3piu.cyou
+DOMAIN,4.vvzz558jgi9m9pelyo.cyou
 DOMAIN,4.ycbl5btx8q1whvkgvhr.cyou
 DOMAIN,408031363c.3d056b8d57.com
 DOMAIN,40cb880480.788cf98f37.com
@@ -266,6 +272,7 @@ DOMAIN,4212bc8351.487c3a30c6.com
 DOMAIN,4259406024.cb60ba1dce.com
 DOMAIN,42a95337ac.07a243cfe3.com
 DOMAIN,42tio.xck5bp32ue7lk4rn.cyou
+DOMAIN,43a1d1a641.a60ccc1cff.com
 DOMAIN,444.bussyhunter.com
 DOMAIN,44b.me2urg7g31ej5lfc4u.cyou
 DOMAIN,44b6d66394.a2e5b82fea.com
@@ -283,7 +290,6 @@ DOMAIN,4c4710bfc9.23f30d7ca1.com
 DOMAIN,4e2c26be4a.e052b1ed6a.com
 DOMAIN,4e459a72cc.d4bd4c34af.com
 DOMAIN,4e4684750e.8eaec95a29.com
-DOMAIN,4ea83ab453.dec1daff38.com
 DOMAIN,4ef55c331f.6dca8ddc4d.com
 DOMAIN,4ef8c1bbed.223001ca2c.com
 DOMAIN,4fc2d0c0e2.abb030d6a7.com
@@ -312,6 +318,7 @@ DOMAIN,5475feaab.clicknplay.to
 DOMAIN,54c1aae895.f4cd8a8bf0.com
 DOMAIN-SUFFIX,54kefu.net
 DOMAIN,559fce54c9.eafbb4f7c7.com
+DOMAIN,559qc3ll2tl24ce.wjyt5tczgipigv.cyou
 DOMAIN,55jyjhxq14ynp.rucbr3ftxjbczhro.cyou
 DOMAIN,565ddd0acd.4c4a520279.com
 DOMAIN,56jehvlwgpg8ylv.fhzlv892kc3v1ip.cyou
@@ -327,8 +334,10 @@ DOMAIN,58a8b8672e.14bd82eba6.com
 DOMAIN,58bf902565.8e111120ff.com
 DOMAIN,5921c7c895.a3daf46323.com
 DOMAIN,59257fa6e8.78c51d7f21.com
+DOMAIN,5944a79615.62f439dde7.com
 DOMAIN,5947bd8bc0.04b9055b2a.com
 DOMAIN,59648946b4.e108806a77.com
+DOMAIN,598e2bfd2c.f547a264bd.com
 DOMAIN,5a2f4c6cfb.53c85c64d7.com
 DOMAIN,5a5b6c2bc2.77f7d25975.com
 DOMAIN,5ae6f079d4.34b1c2d6f9.com
@@ -424,6 +433,7 @@ DOMAIN,6qx7hmkp7l.cgkz1muftqyj3jh854cmc2c8.cyou
 DOMAIN-SUFFIX,6ru92m5g.xyz
 DOMAIN,6who4to62x56k6.w16flzftb66fmilzr1y7b.cyou
 DOMAIN,6xmgu8ocyqj9ujfv8vbqv.y6c6518mol6ye73.cyou
+DOMAIN,6z1qeb3o598p93qt21w5q.pzpnxtmh1rvb944.cyou
 DOMAIN-SUFFIX,6z6a2i0u.xyz
 DOMAIN,7.5ll4tm85g9f23cqmfv.cyou
 DOMAIN,7.pohmg9cfe3yier7.cyou
@@ -439,6 +449,7 @@ DOMAIN,72qj.q9v729ph1rytx3i.cyou
 DOMAIN,737d5238dc.680e6a23f1.com
 DOMAIN,74.txkwgkz9kh2yqkk6w.cyou
 DOMAIN,743f.whypjpt2p4p9gc7.cyou
+DOMAIN,74a45af061.73a626f3d3.com
 DOMAIN,75.5ijle4zi4nhcybq5o.cyou
 DOMAIN,753.cpj7g6riuuoq4y9o.cyou
 DOMAIN,7625ef40ff.760a131226.com
@@ -466,7 +477,6 @@ DOMAIN,7d55f566a6.abf0864b1b.com
 DOMAIN,7e579phky.95inghll2tezwwb74u6eu5ehcv6qk4.cyou
 DOMAIN,7e7cc674a2.befd86368b.com
 DOMAIN,7e84947a87.a07ccac956.com
-DOMAIN,7e9b8519af.1fd9bb65c7.com
 DOMAIN,7et2uh13rkhp.t27oue73cl7lt7k7pi46ck12w54.cyou
 DOMAIN,7f55a5b997.12a2101ae7.com
 DOMAIN,7fc3407df0.3b8e4eb36d.com
@@ -508,7 +518,6 @@ DOMAIN,89.12b2xh3i9culz5v8xbj5vkgknr.cyou
 DOMAIN,8944ubqk.pzyhj9e1p8mvz22cytih.cyou
 DOMAIN,896cf3d1ed.e336cd5f3c.com
 DOMAIN,89846480d6.ef678f2a59.com
-DOMAIN,89ec4d544c.2f6dc696ee.com
 DOMAIN,89oh4zt.8ei1bk1ctbuu7j8cm8pr8.cyou
 DOMAIN,8a54c826fe.660d588959.com
 DOMAIN,8a69c2d348.6ca00843fd.com
@@ -516,6 +525,7 @@ DOMAIN,8a7c3186b4.2f7d057ddf.com
 DOMAIN,8bb993b111.540729f005.com
 DOMAIN-SUFFIX,8d1uavww.xyz
 DOMAIN,8enr.29ilxt25vjwn6p4h1.cyou
+DOMAIN,8fa5fd9614.c37bda5826.com
 DOMAIN,8ff7b25bf4.4920b177cb.com
 DOMAIN,8h56vxbj.e1t1r6ku3obq3p.cyou
 DOMAIN,8hl.rxi4wbeji79uwv44vqi.cyou
@@ -527,6 +537,7 @@ DOMAIN,8kxcc.1zvbpmcnmz1vy83t55.cyou
 DOMAIN,8l7cvl.g1vhnrmz59qk5ij4f.cyou
 DOMAIN,8mp.2vlg1rg5fjyuycrm674b.cyou
 DOMAIN,8mv.jf7y5erhc86g62ozvlbj.cyou
+DOMAIN,8nbp.1rprtcftjvhb8oo3gf7.cyou
 DOMAIN,8nez1htme.2zllggttjyyx7y.cyou
 DOMAIN,8nqp2.ur5tyhny69q53nntcz.cyou
 DOMAIN,8qi3.fowebsiqa.shop
@@ -542,6 +553,7 @@ DOMAIN-SUFFIX,8yqqgn5g.xyz
 DOMAIN,8zft.bv7mt8ifmomphr8yxkv7g1.cyou
 DOMAIN,8zt4vk.7qehbnzceqi1wqzcnkib.cyou
 DOMAIN,9.f2kif7rht23wkr6kwqftuw99m1u7.cyou
+DOMAIN,90448d4a88.0e481d7ced.com
 DOMAIN,905127b34f.b40d52efb7.com
 DOMAIN,90f6059129.8c0afb75cd.com
 DOMAIN,92481aa7b8.c381e2a877.com
@@ -575,9 +587,9 @@ DOMAIN,9b6z324iy1zjr.jl8m7gvnqnfi2m43.cyou
 DOMAIN,9bd66765d7.0214217ebc.com
 DOMAIN,9c5a572f0f.efddd3de51.com
 DOMAIN,9c998d0309.26a840907b.com
-DOMAIN,9cf7c25458.b8bd2d84d4.com
 DOMAIN,9dd3e12b2a.cc5ffcfc7f.com
 DOMAIN,9e4afffb45.f89c071ed0.com
+DOMAIN,9eqrt9m.o4ow98cbhnn3m2lgrxq1i9.cyou
 DOMAIN,9f3.fiqolvmbw4y5ve7itmp4gz7qmf.cyou
 DOMAIN,9fa67c2dc3.54a73dbcb6.com
 DOMAIN,9fffadcb83.80af4c57a3.com
@@ -604,6 +616,7 @@ DOMAIN,9xhj77p911i.ijlwmqp3iq6c7gcxpnrfy52.cyou
 DOMAIN,9xkm7mneyyyier7vr.x2ef1wfjk2xc9xp67.cyou
 DOMAIN,a.18ramp.com
 DOMAIN,a.6hd49jng.com
+DOMAIN,a.adreload.net
 DOMAIN,a.advantageclicks.net
 DOMAIN,a.advertrek.com
 DOMAIN,a.allfastincome.cc
@@ -636,6 +649,7 @@ DOMAIN,a.holimsishoe.click
 DOMAIN,a.humnert.com
 DOMAIN,a.kainpopoy.com
 DOMAIN,a.kambistory.ml
+DOMAIN,a.klico.biz
 DOMAIN,a.klico.link
 DOMAIN,a.letsjerk.to
 DOMAIN,a.letsjerk.tv
@@ -681,6 +695,7 @@ DOMAIN,a.vws4brkfst.com
 DOMAIN,a.yamcha.xyz
 DOMAIN,a05fda840b.cd6b9b5aa4.com
 DOMAIN,a0de95822c.856d79ad49.com
+DOMAIN-SUFFIX,a0xr1e2r.xyz
 DOMAIN,a1db6a0384.c63b91ca50.com
 DOMAIN,a2.hotpornfile.org
 DOMAIN,a2gp.diveinthebluesky.biz
@@ -732,7 +747,6 @@ DOMAIN,ab.lesbianbliss.com
 DOMAIN,ab.pchat.com
 DOMAIN,ab.rule34.porn
 DOMAIN,ab.thepornstar.com
-DOMAIN,ab208fce17.13b1e60d7e.com
 DOMAIN-SUFFIX,ab427mcx.xyz
 DOMAIN,abbott.vo.llnwd.net
 DOMAIN,abc.cda-hd.co
@@ -827,8 +841,6 @@ DOMAIN,ad3.udn.com
 DOMAIN,ad4.udn.com
 DOMAIN,ad5.udn.com
 DOMAIN-SUFFIX,ad6media.fr
-DOMAIN,ad7.cuteasianvideos.store
-DOMAIN,ad8.hottestasians.pics
 DOMAIN,ad81b5514f.91b20f7c8f.com
 DOMAIN-SUFFIX,adactive.cz
 DOMAIN-SUFFIX,adadvisor.net
@@ -852,7 +864,6 @@ DOMAIN,adconsole.i-bidder.com
 DOMAIN,adconsole.kozoom.com
 DOMAIN,adconsole.lot-tissimo.com
 DOMAIN,adconsole.proxibid.com
-DOMAIN,adconsole.sniffies.com
 DOMAIN,adconsole.the-saleroom.com
 DOMAIN-SUFFIX,adcryp.to
 DOMAIN,adcs.myappsget.com
@@ -1185,7 +1196,6 @@ DOMAIN,ajs.statelinear.com
 DOMAIN-SUFFIX,ajz2kq4y.xyz
 DOMAIN-SUFFIX,ak-tracker.com
 DOMAIN,ak.oalsauwy.net
-DOMAIN-SUFFIX,akarakas.com
 DOMAIN-SUFFIX,alaphoid.com
 DOMAIN,albatros.teamground.fr
 DOMAIN,albatross.creacoon.com
@@ -1242,7 +1252,6 @@ DOMAIN,anteater.stella-projects.de
 DOMAIN,anteater.ttbwsd.com
 DOMAIN,anteater.webitize.com
 DOMAIN,antelope.hoap.dev
-DOMAIN,antelope.johndbeatty.com
 DOMAIN,antelope.journeyofanurse.com
 DOMAIN,antelope.targetinternet.com
 DOMAIN,antelope.u3a.com.au
@@ -1357,6 +1366,7 @@ DOMAIN,as.hobby.porn
 DOMAIN,as.lencdn.com
 DOMAIN,as.lenkino.adult
 DOMAIN,as.pomcdn.com
+DOMAIN,as.thoroughbreddailynews.com
 DOMAIN,as5.tubesexcity.com
 DOMAIN,asa.adulttubez.net
 DOMAIN,ascc.javquick.com
@@ -1635,6 +1645,7 @@ DOMAIN,bqc.g4yizj5tnoyn1bv.cfd
 DOMAIN-SUFFIX,bqstreamer.com
 DOMAIN,br.m3fyrj9viihlbevn.cyou
 DOMAIN-SUFFIX,brazzerssurvey.com
+DOMAIN,brdstsrv.d365.events
 DOMAIN-SUFFIX,brealtime.com
 DOMAIN-SUFFIX,breezebrowsing.com
 DOMAIN-SUFFIX,brightadnetwork.com
@@ -1657,7 +1668,6 @@ DOMAIN-SUFFIX,btrbdf.com
 DOMAIN,btz.4wank.com
 DOMAIN,bu1.duba.com
 DOMAIN,bu9.26qqrwuxr7zjz1k9.cyou
-DOMAIN,bububu.anihq.cc
 DOMAIN,bug.onlinedating.de
 DOMAIN-SUFFIX,bulletprofit.com
 DOMAIN,bundle.ppas.monster
@@ -1679,6 +1689,7 @@ DOMAIN-SUFFIX,buzzoola.com
 DOMAIN,bx5.tubemaximum.com
 DOMAIN,bx76bc.5b3l8ozwtro86t.cyou
 DOMAIN,by.addrecipes.com
+DOMAIN,by.informingnews.com
 DOMAIN,by4.irgbr1ie4vi3m77tx.cyou
 DOMAIN,bycsg.oii.la
 DOMAIN,byoeg.ck99n4uvwmi73uu.cyou
@@ -1705,6 +1716,7 @@ DOMAIN,c2i.startappnetwork.com
 DOMAIN,c2i2zzqtke45x7.xjxqv9b67xqthko.cyou
 DOMAIN-SUFFIX,c2kb59yp.xyz
 DOMAIN,c2s.startappnetwork.com
+DOMAIN,c301160048.cc3ba5085a.com
 DOMAIN,c317acaa11.28dafd89fb.com
 DOMAIN,c35qvq2667pcek.whpi8vmvhpnptxx.cyou
 DOMAIN,c3c320dc07.3aab2fb96a.com
@@ -1823,6 +1835,7 @@ DOMAIN,cc8f653011.17180d187e.com
 DOMAIN,cc915d64de.280a5d6193.com
 DOMAIN,ccabd63623.eb99f6e7e0.com
 DOMAIN,ccfebb7661.38b75d2c1e.com
+DOMAIN,cckox7m1v.fj99jg7cn11be1.cyou
 DOMAIN-SUFFIX,ccnsad.com
 DOMAIN,ccsq.cogninotow.site
 DOMAIN,cd5de7a71b.e097ffdcfa.com
@@ -2033,7 +2046,6 @@ DOMAIN,chickadee.serverlessfirst.com
 DOMAIN,chicken.alpla.info
 DOMAIN,chicken.clerklabs.com
 DOMAIN,chicken.couleur.io
-DOMAIN,chicken.p2pmarketdata.com
 DOMAIN,chimpanzee.designerdailyreport.com
 DOMAIN,chinchilla.68keys.io
 DOMAIN,chipmunk.sqltoapi.com
@@ -2099,7 +2111,6 @@ DOMAIN,click-rtb2-eu.convergeselect.com
 DOMAIN,click-rtb2-eu.mediarise.io
 DOMAIN,click-rtb2-eu.mobidick.xyz
 DOMAIN,click-rtb2-eu.n-data.io
-DOMAIN,click-rtb2-useast.adsync.global
 DOMAIN,click-rtb2-useast.affinity.net
 DOMAIN,click-rtb2-useast.africonverse.com
 DOMAIN,click-rtb2-useast.applabs.live
@@ -2400,6 +2411,7 @@ DOMAIN,cpvfeed.50onred.com
 DOMAIN,cqf.ftrqzvz16iyr23ur7jt5kbc.cyou
 DOMAIN,cqg7mr.9wtnrxobew17ot9jlcil.cyou
 DOMAIN,cqiry7f3u.qh4hc1xlq9e7opc7n.cyou
+DOMAIN,cr4pg.2h69m8gk3ig7e8ni9c7fl.cyou
 DOMAIN-SUFFIX,cr9y8xbt.xyz
 DOMAIN,crab.dunkeldbutchers.co.uk
 DOMAIN-SUFFIX,cractivator.com
@@ -2478,7 +2490,6 @@ DOMAIN-SUFFIX,czilladx.com
 DOMAIN,d.kugou.com
 DOMAIN,d.love4porn.com
 DOMAIN,d00c559d5d.3de9c07b91.com
-DOMAIN,d1f157f959.2217ce7adf.com
 DOMAIN,d324acf357.c6f63c450a.com
 DOMAIN-SUFFIX,d3rem.com
 DOMAIN,d4a46e4655.700f312054.com
@@ -2675,11 +2686,11 @@ DOMAIN,e2a0595802.291cf7aa0b.com
 DOMAIN,e2yhui1yef5yljttfq94.xq6q1k6v73yogegb3.cyou
 DOMAIN,e373f7c531.58f4fd8aa0.com
 DOMAIN,e3olg3z5wvz8m73qj3rw.5ktg114unuupk8xin.cyou
-DOMAIN,e45012be3a.bdbbdd2417.com
 DOMAIN,e4ebq63oqrk7uq1rfy.9hn5lvc5m33hfiqy8mo.cfd
 DOMAIN,e51b914979.4a06d6ab85.com
 DOMAIN-SUFFIX,e596ovi4.xyz
 DOMAIN,e65a1b5456.b44fe22211.com
+DOMAIN,e6w5junu3251w2r5.gohyio4jl4cf3p7loool1f.cyou
 DOMAIN,e709b26fc0.f9abdf7da0.com
 DOMAIN,e8.xu95z5e87w5vl4vtozhervozqfbe3qj2v8b7.cyou
 DOMAIN,e8499fc640.8476a9fe7f.com
@@ -2715,6 +2726,8 @@ DOMAIN,ee.sportacentrs.com
 DOMAIN,eeby8ge5n69.fvluyczy4t2mtloqblry.cyou
 DOMAIN,eel.aware7.de
 DOMAIN,eel.ieo.do
+DOMAIN,ef7ab6a38f.b68e278286.com
+DOMAIN,efcb86a48f.dbf8679aed.com
 DOMAIN-SUFFIX,efully.info
 DOMAIN,efxug6owqjcb3.2uh93glo6t75oicko3.cyou
 DOMAIN,egi8vbn3jwpg4j.3grikvf7i3g4ehm4p1.cyou
@@ -2789,11 +2802,12 @@ DOMAIN-SUFFIX,evenyippee.com
 DOMAIN-SUFFIX,everestop.io
 DOMAIN,evil.infinitybet.win
 DOMAIN-SUFFIX,evolutionadv.it
+DOMAIN,ewihelikq15rx155.5euzmnpo3yxuyzorg6m.cyou
 DOMAIN,ewrerwe.s3m4m.lol
 DOMAIN,ex8.lostporntube.com
 DOMAIN,ex8lmewi3zwnocm8f.7uoy53qf1wchjfh2cqe.cyou
 DOMAIN,exbd.ex.co
-DOMAIN,excavajo71.gimmeporn.xyz
+DOMAIN,excavajo72.gimmeporn.xyz
 DOMAIN,exchange.exasrv.com
 DOMAIN-SUFFIX,exe.bid
 DOMAIN-SUFFIX,exelbid.com
@@ -2830,9 +2844,9 @@ DOMAIN,f.vbvku8jzrx24fyup.cyou
 DOMAIN,f.w9xk4k784wbu44qo.cyou
 DOMAIN,f.wjzwmo6454hk8qig.cyou
 DOMAIN,f.yqjlg14t74pu2ntue.cyou
+DOMAIN,f.zef43fq9tbnqurqjy.cyou
 DOMAIN,f.zxn3766g7m3tbjlx7.cyou
 DOMAIN,f064f4cd87.51f0f9be28.com
-DOMAIN,f0e3622a7e.7fae5b3e9c.com
 DOMAIN,f1y.hmobmnw4yhxkq71.cyou
 DOMAIN,f220e81bc1.02a30fd4b8.com
 DOMAIN,f2733405ec.b29b70e3ca.com
@@ -2844,6 +2858,8 @@ DOMAIN-SUFFIX,f30fpad7.xyz
 DOMAIN,f3737ec16b.d57b6d1e63.com
 DOMAIN,f373c4c8d6.cda84af905.com
 DOMAIN,f44dae84c5.5a4870d417.com
+DOMAIN,f4ey.pp7vwme11x2t8rq.cyou
+DOMAIN,f4pbp.2fpoklqcqw3uit.cyou
 DOMAIN,f5iq9.1m9unllxqggoyb.cyou
 DOMAIN,f6.y1cbl972mr99mw4ck1.cyou
 DOMAIN,f64gm.hmm5uro27evqpl1.cyou
@@ -2853,7 +2869,6 @@ DOMAIN,f6t.gvwm1ize88hmn5e5g.cyou
 DOMAIN,f746.tlt2xkpvv6zw55jl.cyou
 DOMAIN,f7y4nx.5kvrzr32p16ntg.cyou
 DOMAIN,f83cu.tzj1kcm1z8vg3bn.cyou
-DOMAIN,f84b63c140.dfba7a73ff.com
 DOMAIN,f8c8e1749a.8730642073.com
 DOMAIN,f96296390e.553bce7071.com
 DOMAIN,f97da2f102.6af88b680f.com
@@ -2863,7 +2878,6 @@ DOMAIN,fa618f17f4.f3e1df5eea.com
 DOMAIN-SUFFIX,fabysuhilisegy.com
 DOMAIN-SUFFIX,fairscrew.com
 DOMAIN-SUFFIX,fairycarboys.qpon
-DOMAIN,falcon.designed.org
 DOMAIN,falcon.executeprogram.com
 DOMAIN,falcon.rowanmanning.com
 DOMAIN-SUFFIX,familialsimulation.com
@@ -2878,6 +2892,7 @@ DOMAIN,fbmo1lfc9z9if8pq3k9jk.nbqtxkctqz9lqxyzby.cyou
 DOMAIN,fcfa9c85a8.106778d1a7.com
 DOMAIN,fcm5kum7vbo.2pjcu7277jkcx67orn1qqkn6kelc.cyou
 DOMAIN,fd01ce9a02.0012e30263.com
+DOMAIN,fd211e700e.926aca5f98.com
 DOMAIN,fdf.awefweegfxwergexw.icu
 DOMAIN-SUFFIX,fe1ykpaf.xyz
 DOMAIN,fe43bd577b.06f4422159.com
@@ -2928,6 +2943,7 @@ DOMAIN,file.iporngay.com
 DOMAIN,fileshare.exasrv.com
 DOMAIN,filetransfer.exasrv.com
 DOMAIN,filter-eu.a1.0network.com
+DOMAIN,filter-eu.adconclave.com
 DOMAIN,filter-eu.adconverge.com
 DOMAIN,filter-eu.aderbid.co
 DOMAIN,filter-eu.adexone.com
@@ -2949,6 +2965,7 @@ DOMAIN,filter-eu.adtapmedia.com
 DOMAIN,filter-eu.advertoix.com
 DOMAIN,filter-eu.adverttise.com
 DOMAIN,filter-eu.adxcircle.com
+DOMAIN,filter-eu.adxmetric.com
 DOMAIN,filter-eu.adxpoint.com
 DOMAIN,filter-eu.adzestoads.xyz
 DOMAIN,filter-eu.adzinx.com
@@ -3045,6 +3062,7 @@ DOMAIN,filter.adquint.com
 DOMAIN,filter.adsaay.com
 DOMAIN,filter.adsailor.com
 DOMAIN,filter.adscholars.com
+DOMAIN,filter.adselect.co
 DOMAIN,filter.adsfloow.net
 DOMAIN,filter.adsupplyexchange.com
 DOMAIN,filter.adtapmedia.com
@@ -3262,7 +3280,6 @@ DOMAIN-SUFFIX,gajukogyxywahu.com
 DOMAIN-SUFFIX,galiysana.vip
 DOMAIN-SUFFIX,gallerieshub.com
 DOMAIN,gamefowl.emailforward.mx
-DOMAIN,gamefowl.karlsutt.com
 DOMAIN,gamefowl.nonprofit.foundation
 DOMAIN-SUFFIX,gamengirls.com
 DOMAIN-SUFFIX,gaming001.site
@@ -3303,6 +3320,7 @@ DOMAIN-SUFFIX,getadfinity.com
 DOMAIN-SUFFIX,getintopc.today
 DOMAIN-SUFFIX,getkmspico.com
 DOMAIN-SUFFIX,getmackeepersoftpro.xyz
+DOMAIN,geu.8loz9kpwhhoqxyyn3f.cyou
 DOMAIN,gf3mt.okz4p1nb1lgo7ub9.cyou
 DOMAIN,gfny7e.v37cviyje9vwn37.cyou
 DOMAIN,gg5l7il.irxeb85h6ihvl2m.cyou
@@ -3352,6 +3370,7 @@ DOMAIN,go.redgifs.com
 DOMAIN,go.savethereef.xyz
 DOMAIN,go.tbllad.com
 DOMAIN,go.tbllem.com
+DOMAIN,go.tbllprem.com
 DOMAIN,go.tbllreg.com
 DOMAIN,go.tbllrej.com
 DOMAIN,go.tbllzon.com
@@ -3403,6 +3422,7 @@ DOMAIN,go2.lize.bid
 DOMAIN,go2.tbllrej.com
 DOMAIN,go2.toplineads.com
 DOMAIN,go2.trafficbull.com
+DOMAIN,go2.virtualrazor.com
 DOMAIN-SUFFIX,goads2023.com
 DOMAIN-SUFFIX,goadservices.com
 DOMAIN,goas.mature.nl
@@ -3701,6 +3721,7 @@ DOMAIN,icon.eu.cjmnd.com
 DOMAIN,icon.eu.cpmndl.com
 DOMAIN,icon.eu.eemnd.com
 DOMAIN,icon.eu.jramnd.com
+DOMAIN,icon.eu.jwwmnd.com
 DOMAIN,icon.eu.kyomnd.com
 DOMAIN,icon.eu.mvdomnd.com
 DOMAIN,icon.eu.obmnd.com
@@ -3752,7 +3773,6 @@ DOMAIN,images.proxena-adserver.com
 DOMAIN,images.sacommunications.com
 DOMAIN,images.swiss-equestrian.ch
 DOMAIN,images.worldofshowjumping.com
-DOMAIN,images.xtraa.org
 DOMAIN,imap.exagw.com
 DOMAIN,imapi-sg.isnssdk.com
 DOMAIN,imgx.jampp.com
@@ -3857,6 +3877,7 @@ DOMAIN,jio.ocz3czqghg51qb2lb.cyou
 DOMAIN,jira.tbadni.com
 DOMAIN,jjpp.lmtjapi.com
 DOMAIN-SUFFIX,jkc0idkv.xyz
+DOMAIN,jl8u2u1.9ul6q3zxiyi1et.cyou
 DOMAIN,jm6.r1ez7cr7k8eo533hub.cyou
 DOMAIN,jnbyy.3bi9851n93uttt66.cyou
 DOMAIN,jncx1s.michaellindahl.com
@@ -3908,6 +3929,9 @@ DOMAIN,jssdk.jucibenadyxyso.com
 DOMAIN,jssdk.lihitulagawenu.com
 DOMAIN,jssdk.nitydasewuxugy.com
 DOMAIN,jssdk.pefimatupajany.com
+DOMAIN,jssdk.pulorahivotuto.com
+DOMAIN,jssdk.pupibujisareni.com
+DOMAIN,jssdk.pytabujofobubi.com
 DOMAIN,jssdk.rokavitynagejy.com
 DOMAIN,jssdk.sixapypyfynela.com
 DOMAIN,jssdk.tifyjyjisopyse.com
@@ -3918,6 +3942,7 @@ DOMAIN,jssdk.vowajafonijove.com
 DOMAIN,jssdk.wisurajobuliwo.com
 DOMAIN,jssdk.woheticycehyho.com
 DOMAIN,jssdk.zuzegolatehowo.com
+DOMAIN,jtk3omr3i.un5vrhwinqgl26.cyou
 DOMAIN,jtrn.tn4xfihlp3i8r89vmr8.cyou
 DOMAIN,jtugc2zr.pph3iku3f7injll.cyou
 DOMAIN,ju.bo1iyp73z387o91neu29u.cyou
@@ -3931,6 +3956,7 @@ DOMAIN,jwjmtm2im.rw5retqfgb18c3.cyou
 DOMAIN,jwm1klv.f72ipkzu8ob5ku15.cyou
 DOMAIN,jx3.freepornobook.com
 DOMAIN,jxexzw.ryj696m5t9u85b8q7g.cyou
+DOMAIN,jxgve9n2jx.prgclrwjxlx976.cyou
 DOMAIN,jxny.bkwzt6zfx1xg9h1e85pu.cyou
 DOMAIN-SUFFIX,jxvwyr4l.xyz
 DOMAIN,jzduxkeumwnrfp6x.exasrv.com
@@ -3949,6 +3975,7 @@ DOMAIN,k5ij14j54iqlpzr.olio4n1jxvcntcw867.cyou
 DOMAIN-SUFFIX,k5ob0kmh.xyz
 DOMAIN-SUFFIX,k6f9acdo.xyz
 DOMAIN,k7j7kk67x5or1le286ew.7tt2bb1vz5549q.cyou
+DOMAIN,k8vp9.kpy5j7wvcotb2cc1ljw21n44yyeuy.cyou
 DOMAIN,k9nmr4ii6w4gm3f.bqceuxtnnzw29yygimx.cyou
 DOMAIN,k9vh67ncf.8mp83931orgfnlfvkuumf64tl.cyou
 DOMAIN,ka1.sexvnhd.vip
@@ -4300,6 +4327,7 @@ DOMAIN,mbn.com.ua
 DOMAIN,mcds.dalyfeds.com
 DOMAIN-SUFFIX,mcoreads.com
 DOMAIN-SUFFIX,mdd18ho6.xyz
+DOMAIN-SUFFIX,mdfo3nlo.xyz
 DOMAIN,mds.nipa.co.th
 DOMAIN-SUFFIX,me3nwx8v.xyz
 DOMAIN,meadowlark.hownow.guide
@@ -4376,6 +4404,7 @@ DOMAIN-SUFFIX,mobilefuse.com
 DOMAIN,mobotoolpush.moboapps.io
 DOMAIN-SUFFIX,mobpowertech.com
 DOMAIN-SUFFIX,mobuppsrtb.com
+DOMAIN-SUFFIX,modalbiclusterly.cyou
 DOMAIN-SUFFIX,modusygunaciro.com
 DOMAIN-SUFFIX,mofox.com
 DOMAIN-SUFFIX,moguldom.com
@@ -4513,6 +4542,7 @@ DOMAIN,nh.tyk3mh81xfixog8te5xqxlfk.cyou
 DOMAIN,nhf1oe587v3l.w1ptgymrqpkqq1.cyou
 DOMAIN-SUFFIX,nhgmymxth.com
 DOMAIN,nhspt.faptor.com
+DOMAIN,nhveo.7yjw42fxny442wbbnkxn5.cyou
 DOMAIN,nhy26bhv3cj6.kj9t154bkvrhgn.cyou
 DOMAIN,ni3ebfpqwpq.hcwwgqp7lkmqogu.cyou
 DOMAIN,nice.tranny.one
@@ -4585,12 +4615,14 @@ DOMAIN,o2l8k6vpnq1xxf8kvolg.c6ynyryg999jri3q2it.cyou
 DOMAIN,o2sn.iejs6fheq.xyz
 DOMAIN-SUFFIX,o333o.com
 DOMAIN-SUFFIX,o368sxdu.xyz
+DOMAIN,o3x5j6.19xzqklybcbblrq7qeync12v4fvikby9w.cyou
 DOMAIN,o3xle.5u6lwmylofptpqofwgbu8p8kt1tp4w7ewl.cyou
 DOMAIN,o4.2kvhrgxfor4bir5hbi2wt6qrhf2jp9e6pfcnm.cyou
 DOMAIN,o45u8m8gh.i554zgpgl3wpwmy452ymxltyo4xb3o.cyou
 DOMAIN,o5.uklbxk74ck8898ii2rgj83crbt19l234z3jfk.cyou
 DOMAIN,o59ub3.iwo7gvjic1l29j47g79j5pf7ux47nq3vr.cyou
 DOMAIN,o5jz24jq.7gfhy999j6gefoorqgkrxt8w49lizgv.cyou
+DOMAIN,o5pqfx57vu6qg8btjjk.w5rvbgb4v5uf725pbvfj.cyou
 DOMAIN,o6wltu3huuzzi.ygftwzvjpy3576wtn731ecgc4gi.cyou
 DOMAIN,o7hjuft89e7oruy844lxuxo.48gl5yf2jroz5lb65.cyou
 DOMAIN-SUFFIX,o911o.com
@@ -4858,7 +4890,6 @@ DOMAIN,platypus.zwei-bags.ch
 DOMAIN,play.rooski.net
 DOMAIN,player.collectiveaudience.co
 DOMAIN,player.gliacloud.com
-DOMAIN,player.urdupoint.com
 DOMAIN-SUFFIX,playhaven.com
 DOMAIN-SUFFIX,playwire.com
 DOMAIN,plc7owleb.tbllrej.com
@@ -5029,6 +5060,7 @@ DOMAIN,qa-metrics.aspose.com
 DOMAIN,qa.hdclips.fun
 DOMAIN,qa.xxmvideos.club
 DOMAIN,qb3u648.h3gg24yvh9f1m9m4.cyou
+DOMAIN,qcukeqmfc.35oooglhfhz3ho.cyou
 DOMAIN,qdnpv.fapnow.xxx
 DOMAIN,qe.k5pl3cz4qub6ymv663vl3.cyou
 DOMAIN,qf7pnghc.94fmglu238b418z.cyou
@@ -5196,6 +5228,7 @@ DOMAIN,rhinoceros.codeagain.com
 DOMAIN,rhinoceros.krieger.io
 DOMAIN,rhinoceros.valeriaborgese.it
 DOMAIN-SUFFIX,richmediaads.com
+DOMAIN,ritgfq8zqe7vqxw86.me3fj71i3f39b4h.cyou
 DOMAIN-SUFFIX,ritzumafma.com
 DOMAIN-SUFFIX,rixengine.com
 DOMAIN,rjk9vfk85efl.4cnfwgmc5eifbrnq291p.cyou
@@ -5288,6 +5321,7 @@ DOMAIN,rtb-apac.admeridianopenrtb.com
 DOMAIN,rtb-apac.admidadsp.com
 DOMAIN,rtb-apac.affinity.net
 DOMAIN,rtb-apac.axiombid.com
+DOMAIN,rtb-apac.blastmedia.site
 DOMAIN,rtb-apac.boffoadsapi.com
 DOMAIN,rtb-apac.chocolateplatform.com
 DOMAIN,rtb-apac.convergeselect.com
@@ -5323,6 +5357,7 @@ DOMAIN,rtb-eu-v4.axiombid.com
 DOMAIN,rtb-eu-v4.bid4advertising.com
 DOMAIN,rtb-eu-v4.bidargo.com
 DOMAIN,rtb-eu-v4.blastmedia.site
+DOMAIN,rtb-eu-v4.blutonic.net
 DOMAIN,rtb-eu-v4.chocolateplatform.com
 DOMAIN,rtb-eu-v4.cortexbid.com
 DOMAIN,rtb-eu-v4.cpmme.com
@@ -5376,6 +5411,7 @@ DOMAIN,rtb-eu.adsimilate.com
 DOMAIN,rtb-eu.adxpoint-ad.com
 DOMAIN,rtb-eu.agilitydigitalmedia.com
 DOMAIN,rtb-eu.axiombid.com
+DOMAIN,rtb-eu.bidargo.com
 DOMAIN,rtb-eu.blastmedia.site
 DOMAIN,rtb-eu.boffoadsapi.com
 DOMAIN,rtb-eu.brightmountainads.com
@@ -5454,6 +5490,7 @@ DOMAIN,rtb-useast-v4.greedygame.com
 DOMAIN,rtb-useast-v4.hb.hyperbrainz.com
 DOMAIN,rtb-useast-v4.hueadsortb.com
 DOMAIN,rtb-useast-v4.infinityexplorers.com
+DOMAIN,rtb-useast-v4.kerntix.com
 DOMAIN,rtb-useast-v4.kigoras.com
 DOMAIN,rtb-useast-v4.liftmyads.com
 DOMAIN,rtb-useast-v4.logicalmind.online
@@ -5495,6 +5532,7 @@ DOMAIN,rtb-useast.admidadsp.com
 DOMAIN,rtb-useast.admozartexchange.com
 DOMAIN,rtb-useast.adoptimix.com
 DOMAIN,rtb-useast.adora.network
+DOMAIN,rtb-useast.adselect.co
 DOMAIN,rtb-useast.adsfloow.net
 DOMAIN,rtb-useast.adtapmedia.com
 DOMAIN,rtb-useast.affinity.net
@@ -5581,6 +5619,7 @@ DOMAIN,rtb-uswest-v4.mobidick.xyz
 DOMAIN,rtb-uswest-v4.prertbdir.com
 DOMAIN,rtb-uswest-v4.pshb.me
 DOMAIN,rtb-uswest-v4.pubsfusion.com
+DOMAIN,rtb-uswest-v4.reload.ad
 DOMAIN,rtb-uswest-v4.rnkclkres.com
 DOMAIN,rtb-uswest-v4.santaads.com
 DOMAIN,rtb-uswest-v4.teriflicmedia.com
@@ -5593,6 +5632,7 @@ DOMAIN,rtb-uswest.adflores.com
 DOMAIN,rtb-uswest.admeridianopenrtb.com
 DOMAIN,rtb-uswest.admidadsp.com
 DOMAIN,rtb-uswest.admozartexchange.com
+DOMAIN,rtb-uswest.adora.network
 DOMAIN,rtb-uswest.adsimilate.com
 DOMAIN,rtb-uswest.affinity.net
 DOMAIN,rtb-uswest.bat-ads.com
@@ -5647,7 +5687,6 @@ DOMAIN,rtb2-eu.n-data.io
 DOMAIN,rtb2-eu.programmatics.net
 DOMAIN,rtb2-eu.thecdn.site
 DOMAIN,rtb2-useast.adpix.online
-DOMAIN,rtb2-useast.adsync.global
 DOMAIN,rtb2-useast.affinity.net
 DOMAIN,rtb2-useast.africonverse.com
 DOMAIN,rtb2-useast.altitudemarketing.com
@@ -5692,7 +5731,6 @@ DOMAIN-SUFFIX,rugfrfji.win
 DOMAIN-SUFFIX,rugosaaidman.click
 DOMAIN,run.go-track.net
 DOMAIN-SUFFIX,runative-syndicate.com
-DOMAIN-SUFFIX,ruradura.com
 DOMAIN,rv5qe4mnu9yrh9e.b1bzltoqjq4eyv41w6j2.cyou
 DOMAIN,rvh3n6zbr8ub45.luwvyzb8f8rfhbn9vor2b.cyou
 DOMAIN-SUFFIX,rvmessage.online
@@ -5708,6 +5746,7 @@ DOMAIN,s.4tr.cc
 DOMAIN,s.6hd49jng.com
 DOMAIN,s.a4truck.com
 DOMAIN,s.adnflow.com
+DOMAIN,s.adreload.net
 DOMAIN,s.advantageclicks.net
 DOMAIN,s.advertrek.com
 DOMAIN,s.afxwa.com
@@ -5996,7 +6035,6 @@ DOMAIN,servedby.tahoe.com
 DOMAIN,servedby.thinkresult.in
 DOMAIN,servedby.trackandfieldnews.com
 DOMAIN,servedby.walaplusadserver.com
-DOMAIN,servedby.xtraa.org
 DOMAIN,server.ad.logic-prod.viasat.io
 DOMAIN,server.ad.logic-test.viasat.io
 DOMAIN,server.ad.logic.viasat.io
@@ -6052,6 +6090,7 @@ DOMAIN,silverfish.djordjevanjek.com
 DOMAIN-SUFFIX,silvermob.com
 DOMAIN-SUFFIX,sinceaware.com
 DOMAIN,sis.facesittingbbw.com
+DOMAIN,site.nudeasianpics.net
 DOMAIN-SUFFIX,sitemaji.com
 DOMAIN-SUFFIX,sitescout.com
 DOMAIN-SUFFIX,sivycafybemude.com
@@ -6087,7 +6126,6 @@ DOMAIN,smpop.icfcdn.com
 DOMAIN-SUFFIX,smrtads.com
 DOMAIN,snipe.mfaber.at
 DOMAIN,snipe.mizzuu.co
-DOMAIN-SUFFIX,soberlis.com
 DOMAIN,sol.tlcgher.com
 DOMAIN-SUFFIX,solarad.net
 DOMAIN,sole.riverwalkdental.com.au
@@ -6165,7 +6203,6 @@ DOMAIN,ss.hokmnd.com
 DOMAIN-SUFFIX,sscefsol.com
 DOMAIN,ssp-ad.momento.dev
 DOMAIN,ssp.asiaflix.net
-DOMAIN,ssp.lbanez.net
 DOMAIN,ssp.mediation.trnox.com
 DOMAIN,ssp.semuadisini.xyz
 DOMAIN,sspapi-prd.samsungrs.com
@@ -6294,7 +6331,9 @@ DOMAIN,static.bappaads.com
 DOMAIN,static.barcelona-backlinks.es
 DOMAIN,static.bat-ads.com
 DOMAIN,static.bedroom-bid.com
+DOMAIN,static.been-bid.com
 DOMAIN,static.bid-emostbe.com
+DOMAIN,static.bidqon.com
 DOMAIN,static.bidspotter.co.uk
 DOMAIN,static.biohandel.de
 DOMAIN,static.blastmedia.site
@@ -6334,6 +6373,7 @@ DOMAIN,static.engineeringnews.co.za
 DOMAIN,static.environmentalleader.com
 DOMAIN,static.epeex.com
 DOMAIN,static.epikads.com
+DOMAIN,static.ertisaridiculouta.org
 DOMAIN,static.everythingcolorado.com
 DOMAIN,static.everythingnevada.com
 DOMAIN,static.expialidosius.com
@@ -6397,6 +6437,7 @@ DOMAIN,static.kremsondigital.com
 DOMAIN,static.kuratedigital.com
 DOMAIN,static.landingpaged.com
 DOMAIN,static.lawbulletin.com
+DOMAIN,static.liftmyads.com
 DOMAIN,static.livingmagonline.com
 DOMAIN,static.lot-tissimo.com
 DOMAIN,static.lowsshehasnom.org
@@ -6422,6 +6463,7 @@ DOMAIN,static.nasrev.com
 DOMAIN,static.newchallenges-rtb.com
 DOMAIN,static.nexrtb.com
 DOMAIN,static.nexsouk.com
+DOMAIN,static.nexts-bid.com
 DOMAIN,static.night-bid.com
 DOMAIN,static.notgoingtouni.co.uk
 DOMAIN,static.oak.flux.jp
@@ -6482,6 +6524,7 @@ DOMAIN,static.smartadexchange.net
 DOMAIN,static.smartadexchange.xyz
 DOMAIN,static.smoads.com
 DOMAIN,static.sonicplug.com
+DOMAIN,static.srqck1.com
 DOMAIN,static.srvglc.com
 DOMAIN,static.srvqk.com
 DOMAIN,static.srvqk2.com
@@ -6510,6 +6553,7 @@ DOMAIN,static.toro-bid.com
 DOMAIN,static.trackandfieldnews.com
 DOMAIN,static.trackifyy.com
 DOMAIN,static.trafficbull.com
+DOMAIN,static.trakit18.com
 DOMAIN,static.trcklnk.com
 DOMAIN,static.trinytymedia.com
 DOMAIN,static.tris.com
@@ -6527,6 +6571,7 @@ DOMAIN,static.vokutads.com
 DOMAIN,static.walaplusadserver.com
 DOMAIN,static.wawayftertheyh.org
 DOMAIN,static.webfindi.com
+DOMAIN,static.wecall-server.com
 DOMAIN,static.westcom.tv
 DOMAIN,static.winkleads.com
 DOMAIN,static.wwoz.org
@@ -6577,6 +6622,7 @@ DOMAIN,sudoku24.rumbleapp.gg
 DOMAIN,sudoku25.rumbleapp.gg
 DOMAIN,sudoku30.rumbleapp.gg
 DOMAIN,sudoku34.rumbleapp.gg
+DOMAIN,sudoku35.rumbleapp.gg
 DOMAIN-SUFFIX,sufae.com
 DOMAIN-SUFFIX,sumatoad.com
 DOMAIN-SUFFIX,sunnyreception.com
@@ -6591,6 +6637,8 @@ DOMAIN,support-v2.sweetwaternow.com
 DOMAIN,supporters.redbankgreen.com
 DOMAIN-SUFFIX,surstrom.com
 DOMAIN-SUFFIX,sv1291.space
+DOMAIN-SUFFIX,svmap603.xyz
+DOMAIN-SUFFIX,svmftl1t.xyz
 DOMAIN,sw.singlsw.com
 DOMAIN,sw.singsw.com
 DOMAIN,swallow.pelias.io
@@ -6651,6 +6699,7 @@ DOMAIN,t.fasttrck.tech
 DOMAIN,t.flowtrck.uno
 DOMAIN,t.fluxmetric.website
 DOMAIN,t.fluxtrck.site
+DOMAIN,t.forgetrck.store
 DOMAIN,t.gjtyhag.top
 DOMAIN,t.gridtrck.tech
 DOMAIN,t.k4gumgn5vbu6rc.cyou
@@ -6735,7 +6784,6 @@ DOMAIN-SUFFIX,techaddom8132.com
 DOMAIN,tee3ozu5n.tq67cmutkh2lm4hci4crlzvozi8tli.cyou
 DOMAIN-SUFFIX,tense080227.shop
 DOMAIN,termite.queerburners.org
-DOMAIN,tern.daffy.org
 DOMAIN,tern.xebel.co
 DOMAIN,test.exagw.com
 DOMAIN,testcommon.soundrussian.com
@@ -6765,7 +6813,6 @@ DOMAIN,ti3tzpgrltti32xehmz36j8k.bofp1nrp6qynwknv.cyou
 DOMAIN,tick.builtnoble.dev
 DOMAIN,tick.sculch.app
 DOMAIN,tick.weg.plus
-DOMAIN,tiger.aofinance.com.au
 DOMAIN,tiger.melissajclark.ca
 DOMAIN-SUFFIX,tiger080227.shop
 DOMAIN,tigershark.hasanahmad.ca
@@ -6855,8 +6902,6 @@ DOMAIN,tq-eu.cjhdc.online
 DOMAIN,tq-eu.cnsiap.online
 DOMAIN,tq-eu.coinlionstar.info
 DOMAIN,tq-eu.corespin-lab.online
-DOMAIN,tq-eu.dmnlks-c.online
-DOMAIN,tq-eu.dmnlks-d.online
 DOMAIN,tq-eu.dorsedformed-a.online
 DOMAIN,tq-eu.dorsedformed-b.online
 DOMAIN,tq-eu.dorsedformed-c.online
@@ -6957,8 +7002,6 @@ DOMAIN,tq.corespin-lab.online
 DOMAIN,tq.cornfirdge.online
 DOMAIN,tq.cosmoshash-base.online
 DOMAIN,tq.cyberpull-place.online
-DOMAIN,tq.dmnlks-c.online
-DOMAIN,tq.dmnlks-d.online
 DOMAIN,tq.dorsedformed-a.online
 DOMAIN,tq.dorsedformed-b.online
 DOMAIN,tq.dorsedformed-c.online
@@ -7187,6 +7230,8 @@ DOMAIN-SUFFIX,update-macosx.com
 DOMAIN-SUFFIX,updatemobilee.com
 DOMAIN-SUFFIX,uproestup.sbs
 DOMAIN-SUFFIX,upsight.com
+DOMAIN,uq2y1h6b.h82n5lgigr437txz.cyou
+DOMAIN,uqp7jm.o6vo4tzjly4kqjgrmx.cyou
 DOMAIN,uqqyzmje.oy26yg62epge4hxl.cyou
 DOMAIN,urjz6glo.pfw81rljoe3ylql2.cyou
 DOMAIN-SUFFIX,usekahuna.com
@@ -7415,7 +7460,6 @@ DOMAIN,win-rtb2-eu.convergeselect.com
 DOMAIN,win-rtb2-eu.mobidick.xyz
 DOMAIN,win-rtb2-eu.n-data.io
 DOMAIN,win-rtb2-eu.programmatics.net
-DOMAIN,win-rtb2-useast.adsync.global
 DOMAIN,win-rtb2-useast.affinity.net
 DOMAIN,win-rtb2-useast.africonverse.com
 DOMAIN,win-rtb2-useast.applabs.live
@@ -7469,7 +7513,6 @@ DOMAIN,www.bigboy.monster
 DOMAIN,www.bombpass.com
 DOMAIN,www.branchdsp.io
 DOMAIN,www.by.headlinesmart.com
-DOMAIN,www.by.informingnews.com
 DOMAIN,www.careers.tbllem.com
 DOMAIN,www.cdn.metrike.com
 DOMAIN,www.console.sonicplug.com
@@ -7481,7 +7524,6 @@ DOMAIN,www.exaapi.com
 DOMAIN,www.exasrv.com
 DOMAIN,www.geoadserver.com
 DOMAIN,www.go.gsrv.devgo.gsrv.dev
-DOMAIN,www.go.tbllprem.com
 DOMAIN,www.gsrv.dev
 DOMAIN,www.images.informatm.com
 DOMAIN,www.javtvnow.xyz
@@ -7524,6 +7566,7 @@ DOMAIN,x5x.uxf6gkki26h8hx8p49885e.cyou
 DOMAIN,x7h.i3j1zw3x458btnfe86nlj69.cyou
 DOMAIN,x8pngknmmcn.klzf3q7xrolpel2.cyou
 DOMAIN-SUFFIX,x8y8awcr.xyz
+DOMAIN-SUFFIX,x9cyu364.xyz
 DOMAIN,x9ert.p6uz6fjn6zvwyzkwk351l.cyou
 DOMAIN,x9lxz5bz.i9czfiyk9rrylbw48l.cyou
 DOMAIN,x9mig9p2t.1xjqnc1qtn2ct1ghh.cyou
@@ -7562,6 +7605,7 @@ DOMAIN,xml-eu-v4.aasedformed-c.online
 DOMAIN,xml-eu-v4.aasedformed-d.online
 DOMAIN,xml-eu-v4.aasedformed-e.online
 DOMAIN,xml-eu-v4.acedigitalads.com
+DOMAIN,xml-eu-v4.adconclave.com
 DOMAIN,xml-eu-v4.adconflux.com
 DOMAIN,xml-eu-v4.adconverge.com
 DOMAIN,xml-eu-v4.aderbid.co
@@ -7635,8 +7679,6 @@ DOMAIN,xml-eu-v4.cpmvibes.com
 DOMAIN,xml-eu-v4.creziamedia.com
 DOMAIN,xml-eu-v4.cyberpull-place.online
 DOMAIN,xml-eu-v4.dataverixa.com
-DOMAIN,xml-eu-v4.dmnlks-c.online
-DOMAIN,xml-eu-v4.dmnlks-d.online
 DOMAIN,xml-eu-v4.dollopsdigital.com
 DOMAIN,xml-eu-v4.domclkitize.com
 DOMAIN,xml-eu-v4.dorsedformed-a.online
@@ -7853,6 +7895,7 @@ DOMAIN,xml-eu.chain7373.online
 DOMAIN,xml-eu.chusdc.online
 DOMAIN,xml-eu.cjhdc.online
 DOMAIN,xml-eu.clearbidtechnologies.com
+DOMAIN,xml-eu.clickvoraads.com
 DOMAIN,xml-eu.clkfst.com
 DOMAIN,xml-eu.cnsiap.online
 DOMAIN,xml-eu.coinlionstar.info
@@ -8019,7 +8062,6 @@ DOMAIN,xml-v4.agilitydigitalmedia.com
 DOMAIN,xml-v4.alpha-shark.pro
 DOMAIN,xml-v4.amazeadx.com
 DOMAIN,xml-v4.amplifai.it.com
-DOMAIN,xml-v4.amtechads.com
 DOMAIN,xml-v4.antflip-portal.info
 DOMAIN,xml-v4.anytheengmedia.com
 DOMAIN,xml-v4.ashflame-core.info
@@ -8072,8 +8114,6 @@ DOMAIN,xml-v4.cpmvibes.com
 DOMAIN,xml-v4.creziamedia.com
 DOMAIN,xml-v4.cyberpull-place.online
 DOMAIN,xml-v4.dataverixa.com
-DOMAIN,xml-v4.dmnlks-c.online
-DOMAIN,xml-v4.dmnlks-d.online
 DOMAIN,xml-v4.dollopsdigital.com
 DOMAIN,xml-v4.domclkitize.com
 DOMAIN,xml-v4.dorsedformed-a.online
@@ -8289,6 +8329,7 @@ DOMAIN,xml.adflores.com
 DOMAIN,xml.adfootmedia.com
 DOMAIN,xml.adglister.com
 DOMAIN,xml.adgonehefelt.org
+DOMAIN,xml.adgr1.com
 DOMAIN,xml.admetherearly.com
 DOMAIN,xml.admozartppc.com
 DOMAIN,xml.adnexusmarketing.com
@@ -8371,8 +8412,6 @@ DOMAIN,xml.cyberpull-place.online
 DOMAIN,xml.dataverixa.com
 DOMAIN,xml.dbegantotireo.org
 DOMAIN,xml.dmakingsilver.com
-DOMAIN,xml.dmnlks-c.online
-DOMAIN,xml.dmnlks-d.online
 DOMAIN,xml.dollopsdigital.com
 DOMAIN,xml.domclkitize.com
 DOMAIN,xml.domxexitize.com
@@ -8663,6 +8702,7 @@ DOMAIN,y.ex7ql1xjyfhmp6wk7klkv1tot6.cyou
 DOMAIN,y.gyo5to7w78wvnn9p5qpuje4vem8.cyou
 DOMAIN,y.sphinxtube.com
 DOMAIN,y.tbef9izf2m5yztme1hu5web6rwh6cp.cyou
+DOMAIN,y.wikmyh944o71trkgno8n4okww9e97m.cyou
 DOMAIN-SUFFIX,y2ehvxgs.xyz
 DOMAIN,y2vfr9mzx7wxqlxvfu.3jgyicowryr7kcm.cyou
 DOMAIN,y3nouy9uobo.g3owuqu9y613jxqffj73o6.cyou
