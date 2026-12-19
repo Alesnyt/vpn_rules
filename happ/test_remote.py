@@ -326,10 +326,23 @@ class RemoteTests(unittest.TestCase):
     def test_current_source_build_and_import_compatibility(self):
         source = (ROOT.parent / "vpn_rules.conf").read_text()
         # Real ASN refresh and full snapshot validation run at publication time.
-        asns = {**ASNS, "15169": {"prefixes": ["8.8.8.0/24", "2001:4860::/32"]}}
+        asns = {**ASNS,
+                "15169": {"prefixes": ["8.8.8.0/24", "2001:4860::/32"]},
+                "32934": {"prefixes": ["57.144.0.0/14", "2a03:2880::/32"]}}
         bundle = make_bundle(source, asns, META)
         verify_bundle(bundle)
         flat = json.loads(bundle["rules.json"])
+        for host in ("i.instagram.com", "static.cdninstagram.com", "graph.instagram.com",
+                     "scontent.xx.fbcdn.net", "ig.me", "igcdn.com", "igsonar.com",
+                     "igtv.com", "instagr.am", "api.telegram.org", "web.telegram.org",
+                     "t.me", "cdn-telegram.org", "telegram-cdn.org"):
+            self.assertTrue(any(domain_match(p, host) for p in flat["ProxySites"]), host)
+            self.assertFalse(any(domain_match(p, host)
+                                 for p in flat["BlockSites"] + flat["DirectSites"]), host)
+        for addr in ("95.161.64.1", "149.154.167.99", "2001:67c:4e8:f004::9",
+                     "57.144.248.192", "2a03:2880:f20a::1"):
+            self.assertTrue(ip_match(ipaddress.ip_address(addr), flat["ProxyIp"]), addr)
+        self.assertFalse(ip_match(ipaddress.ip_address("91.108.100.1"), flat["ProxyIp"]))
         self.assertIn("domain:meduza.io", flat["ProxySites"])
         self.assertIn("full:ru.alexclubs.com", flat["DirectSites"])
         self.assertFalse(any(domain_match(p, "ru.alexclubs.com") for p in flat["ProxySites"]))

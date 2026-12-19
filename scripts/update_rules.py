@@ -10,6 +10,7 @@ No VPN credentials, subscriptions or node addresses are handled here.
 from __future__ import annotations
 
 import argparse
+import ipaddress
 from pathlib import Path
 import re
 import sys
@@ -176,6 +177,23 @@ def build(manual: str, feeds: dict[str, str]) -> str:
     return render(manual, select_domains(manual, feeds))
 
 
+def add_meta_ranges(config: str, prefixes: list[str]) -> str:
+    """Keep IP-only sessions on the proxy even with an old client ASN database."""
+    anchor = "IP-ASN,32934,PROXY,no-resolve\n"
+    if config.count(anchor) != 1:
+        raise ValueError("Missing or ambiguous Meta ASN rule")
+    networks = [ipaddress.ip_network(value) for value in prefixes]
+    if {n.version for n in networks} != {4, 6} or len(networks) > 1000:
+        raise ValueError("Expected both IP families for AS32934")
+    rows = []
+    for net in networks:
+        if not net.is_global or net.is_multicast or net.prefixlen < (12 if net.version == 4 else 28):
+            raise ValueError(f"Unexpected AS32934 prefix: {net}")
+        kind = "IP-CIDR" if net.version == 4 else "IP-CIDR6"
+        rows.append(f"{kind},{net},PROXY,no-resolve\n")
+    return config.replace(anchor, "".join(rows) + anchor)
+
+
 def pin_ad_lists(config: str) -> str:
     # Shadowrocket refreshes both remote RULE-SETs directly. Keep Happ's
     # snapshot reproducible and bump LastUpdated even on an ads-only change.
@@ -197,7 +215,11 @@ def main() -> int:
     args = ap.parse_args()
     manual = BASE.read_text(encoding="utf-8")
     feeds = {name: fetch_source(url) for name, url in SOURCES}
-    generated = pin_ad_lists(build(manual, feeds))
+    # Use the same RIPEstat retries and verified previous release as Happ.
+    sys.path.insert(0, str(ROOT / "happ"))
+    from remote import refresh_asn_prefixes
+    meta = refresh_asn_prefixes(["32934"])["32934"]
+    generated = add_meta_ranges(pin_ad_lists(build(manual, feeds)), meta["prefixes"])
     if args.check:
         if not OUTPUT.exists() or OUTPUT.read_text(encoding="utf-8") != generated:
             print("vpn_rules.conf differs from current upstream lists", file=sys.stderr)

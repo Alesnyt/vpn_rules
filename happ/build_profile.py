@@ -57,7 +57,12 @@ AD_LIMITS = {"ru": (1200, 2400), "global": (6500, 12000)}
 AD_DOMAIN = re.compile(r"(?=.{3,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+(?:[a-z]{2,63}|xn--[a-z0-9-]{2,59})")
 RUTUBE_ADS = {"a.rutube.ru", "ssp.rutube.ru"}
 PROTECTED = {*DNS_BOOTSTRAP, "alexclubs.com", "github.com", "githubusercontent.com",
-             "telegram.org", "apple.com", "vk.com", "youtube.com", "google.com",
+             "telegram.org", "t.me", "telegram.me", "telegra.ph", "telegram-cdn.org",
+             "cdn-telegram.org", "telegram.dog", "telegram.space", "tdesktop.com",
+             "telegramdownload.com", "telesco.pe", "tg.dev", "tx.me", "usercontent.dev",
+             "instagram.com", "cdninstagram.com", "fbcdn.net", "fbcdn.com", "fbsbx.com",
+             "ig.me", "igcdn.com", "igsonar.com", "igtv.com", "instagr.am",
+             "apple.com", "vk.com", "youtube.com", "google.com",
              "yandex.ru", "rutube.ru", "rtbcdn.ru", "ai"}
 
 
