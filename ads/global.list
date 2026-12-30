@@ -1196,6 +1196,7 @@ DOMAIN,adx-dre.op.hicloud.com
 DOMAIN,adx-open-service.youku.com
 DOMAIN,adx-os.bridgeoos.com
 DOMAIN,adx-sg-req.bridgeoos.com
+DOMAIN,adx.frumdle.com
 DOMAIN-SUFFIX,adxadtracker.com
 DOMAIN-SUFFIX,adxcorp.kr
 DOMAIN-SUFFIX,adxfactory.com
@@ -1886,7 +1887,6 @@ DOMAIN,cc513b382d.e8643563e6.com
 DOMAIN,cc8f653011.17180d187e.com
 DOMAIN,cc915d64de.280a5d6193.com
 DOMAIN,ccabd63623.eb99f6e7e0.com
-DOMAIN,ccf46908dd.bbcf2be727.com
 DOMAIN,ccfebb7661.38b75d2c1e.com
 DOMAIN,cckox7m1v.fj99jg7cn11be1.cyou
 DOMAIN-SUFFIX,ccnsad.com
@@ -3385,6 +3385,7 @@ DOMAIN,gecko.rrrelax.app
 DOMAIN,gecko.withclarify.com
 DOMAIN-SUFFIX,geegad.com
 DOMAIN,gemtun.ctnewsjunkie.com
+DOMAIN-SUFFIX,geniee.jp
 DOMAIN,geoloc.yospace.com
 DOMAIN,gerbil.buf.build
 DOMAIN,gerbil.clapsaddleart.com
@@ -3757,7 +3758,6 @@ DOMAIN-SUFFIX,hyperadx.com
 DOMAIN,hzckfr472tn.bk4q9cfvzummpuqk1x7q9yn.cyou
 DOMAIN-SUFFIX,i-reklama.sk
 DOMAIN-SUFFIX,i-vengo.com
-DOMAIN,i.53uyovotlhyqmlz9.cfd
 DOMAIN,i.hbdaykey.com
 DOMAIN,i.imgkcdn.com
 DOMAIN,i.isnssdk.com
@@ -4272,7 +4272,6 @@ DOMAIN,live.vot.media
 DOMAIN-SUFFIX,livestt.co
 DOMAIN,lixir.wargers.org
 DOMAIN,lkko777gp9yqlpk5m.839lyn2x4b4wk9h4lunh.cyou
-DOMAIN,lkp8m.4uh3rrzbof9wzmhp2vm3wjyv43oqtqxp.cfd
 DOMAIN,lkul3e65jn4j.41tfhpv43yc97vcnwmb4t9qgy.cyou
 DOMAIN,ll1fl3fygr1y7rblgb2.82luxu4ocgiixbq1lu.cyou
 DOMAIN,llama.eniston.io
@@ -5850,6 +5849,7 @@ DOMAIN,rtb2-uswest.programmatics.net
 DOMAIN,rtb2-uswest.webithr.com
 DOMAIN,rtb2.vashoot.com
 DOMAIN-SUFFIX,rtbadzesto.com
+DOMAIN-SUFFIX,rtbai.com
 DOMAIN-SUFFIX,rtbbtr.com
 DOMAIN-SUFFIX,rtbdemand.com
 DOMAIN-SUFFIX,rtbfactory.com
@@ -6343,6 +6343,8 @@ DOMAIN,ssp-ad.momento.dev
 DOMAIN,ssp.asiaflix.net
 DOMAIN,ssp.mediation.trnox.com
 DOMAIN,ssp.semuadisini.xyz
+DOMAIN,ssp.taxsdk.com
+DOMAIN,ssp.taxsdkgo.com
 DOMAIN,sspapi-prd.samsungrs.com
 DOMAIN,st.asiaxbit.com
 DOMAIN,st.korlumo.com
@@ -6934,6 +6936,7 @@ DOMAIN,target.hidabroot.org
 DOMAIN-SUFFIX,tarqivo.com
 DOMAIN,tarsier.emitremmus.com
 DOMAIN,tarsier.kriterie.se
+DOMAIN-SUFFIX,taxssp.com
 DOMAIN-SUFFIX,tbiwtech.com
 DOMAIN,tc.qzwxrtyk.com
 DOMAIN,tc72vx6m6xqm8jwpoow2yfl9.y7rl72l281fz174.cyou
